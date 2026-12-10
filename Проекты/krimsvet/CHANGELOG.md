@@ -1,10 +1,12 @@
-## 2026-12-10 (Drive: 3 PDF по аудиту)
+## 2026-12-10 (таблица «просили → сделано»)
+- PDF: `notes/KRIMSVET_аудит_просили_сделано_2026-12-10.pdf` (29 пунктов: 8 / 7 / 14).
+- Генератор: `scripts/generate_audit_done_table_pdf.py`. Залит в ту же папку Drive.
+
+## 2026-12-10 (Drive: пакет PDF по аудиту)
 - Папка: https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
   (**KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**)
-- 1) `notes/KRIMSVET_audit_gap_2026-12-10.pdf` — сверка Джарвиса
-- 2) `notes/KRIMSVET_control_ChatGPT_2026-12-10.pdf` — контрольный отчёт ChatGPT
-- 3) `notes/KRIMSVET_сравнение_ChatGPT_vs_Джарвис_2026-12-10.pdf` — сравнение
-- Генераторы: `scripts/generate_audit_gap_pdf.py`, `scripts/generate_audit_compare_pdf.py`
+- 1) сверка Джарвиса · 2) control ChatGPT · 3) сравнение · 4) таблица просили/сделано
+- Генераторы: `generate_audit_gap_pdf.py`, `generate_audit_compare_pdf.py`, `generate_audit_done_table_pdf.py`
 
 ## 2026-12-10 (PDF: сверка с аудитом)
 - Отчёт `notes/KRIMSVET_audit_gap_2026-12-10.pdf` (2 стр.): этап 1 vs прод, таблица 5, этапы 2–5.
