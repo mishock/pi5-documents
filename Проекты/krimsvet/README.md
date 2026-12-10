@@ -34,6 +34,8 @@
 
 ## Аудит vs сайт
 - PDF-сверка (редакция 2026-12-10): `notes/KRIMSVET_audit_gap_2026-12-10.pdf`
+- Google Drive (отдельная папка): https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
+  название: **KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**
 - Пересборка: `python3 scripts/generate_audit_gap_pdf.py`
 - ИИ-пункт аудита: `notes/AI_OPTIMIZATION.md`
 

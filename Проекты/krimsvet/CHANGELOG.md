@@ -1,3 +1,8 @@
+## 2026-12-10 (PDF на Google Drive)
+- Папка Drive: **KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**  
+  https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
+  (внутри `J.A.R.V.I.S — файлы`). PDF + README.txt.
+
 ## 2026-12-10 (PDF: сверка с аудитом)
 - Отчёт `notes/KRIMSVET_audit_gap_2026-12-10.pdf` (2 стр.): этап 1 vs прод, таблица 5, этапы 2–5.
 - Генератор: `scripts/generate_audit_gap_pdf.py`. Источник аудита — Центр Решений 30.11.2026.
