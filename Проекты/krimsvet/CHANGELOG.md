@@ -1,7 +1,10 @@
-## 2026-12-10 (PDF на Google Drive)
-- Папка Drive: **KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**  
-  https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
-  (внутри `J.A.R.V.I.S — файлы`). PDF + README.txt.
+## 2026-12-10 (Drive: 3 PDF по аудиту)
+- Папка: https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
+  (**KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**)
+- 1) `notes/KRIMSVET_audit_gap_2026-12-10.pdf` — сверка Джарвиса
+- 2) `notes/KRIMSVET_control_ChatGPT_2026-12-10.pdf` — контрольный отчёт ChatGPT
+- 3) `notes/KRIMSVET_сравнение_ChatGPT_vs_Джарвис_2026-12-10.pdf` — сравнение
+- Генераторы: `scripts/generate_audit_gap_pdf.py`, `scripts/generate_audit_compare_pdf.py`
 
 ## 2026-12-10 (PDF: сверка с аудитом)
 - Отчёт `notes/KRIMSVET_audit_gap_2026-12-10.pdf` (2 стр.): этап 1 vs прод, таблица 5, этапы 2–5.

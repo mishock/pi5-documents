@@ -33,10 +33,12 @@
 - Заметки: `notes/YANDEX_SETUP.md`
 
 ## Аудит vs сайт
-- PDF-сверка (редакция 2026-12-10): `notes/KRIMSVET_audit_gap_2026-12-10.pdf`
-- Google Drive (отдельная папка): https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
-  название: **KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**
-- Пересборка: `python3 scripts/generate_audit_gap_pdf.py`
+- PDF Джарвиса: `notes/KRIMSVET_audit_gap_2026-12-10.pdf`
+- PDF ChatGPT (control №1): `notes/KRIMSVET_control_ChatGPT_2026-12-10.pdf`
+- Сравнение: `notes/KRIMSVET_сравнение_ChatGPT_vs_Джарвис_2026-12-10.pdf`
+- Google Drive: https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
+  (**KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**)
+- Пересборка: `python3 scripts/generate_audit_gap_pdf.py` · `python3 scripts/generate_audit_compare_pdf.py`
 - ИИ-пункт аудита: `notes/AI_OPTIMIZATION.md`
 
 ## Статус
