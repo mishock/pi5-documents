@@ -37,9 +37,10 @@
 - PDF ChatGPT (control №1): `notes/KRIMSVET_control_ChatGPT_2026-12-10.pdf`
 - Сравнение: `notes/KRIMSVET_сравнение_ChatGPT_vs_Джарвис_2026-12-10.pdf`
 - Таблица просили/сделано: `notes/KRIMSVET_аудит_просили_сделано_2026-12-10.pdf`
+- Что нужно для остального: `notes/KRIMSVET_что_нужно_для_остального_2026-12-10.pdf`
 - Google Drive: https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
   (**KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**)
-- Пересборка: `python3 scripts/generate_audit_gap_pdf.py` · `python3 scripts/generate_audit_compare_pdf.py` · `python3 scripts/generate_audit_done_table_pdf.py`
+- Пересборка: `python3 scripts/generate_audit_{gap,compare,done_table,needs}_pdf.py`
 - ИИ-пункт аудита: `notes/AI_OPTIMIZATION.md`
 
 ## Статус

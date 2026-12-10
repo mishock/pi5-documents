@@ -1,3 +1,7 @@
+## 2026-12-10 (что нужно для остального)
+- PDF: `notes/KRIMSVET_что_нужно_для_остального_2026-12-10.pdf` — чеклист данных/решений + порядок.
+- Генератор: `scripts/generate_audit_needs_pdf.py`. Drive: та же папка аудита.
+
 ## 2026-12-10 (таблица «просили → сделано»)
 - PDF: `notes/KRIMSVET_аудит_просили_сделано_2026-12-10.pdf` (29 пунктов: 8 / 7 / 14).
 - Генератор: `scripts/generate_audit_done_table_pdf.py`. Залит в ту же папку Drive.
@@ -5,8 +9,8 @@
 ## 2026-12-10 (Drive: пакет PDF по аудиту)
 - Папка: https://drive.google.com/drive/folders/1iOgiCLmerQfdWmAVNbJpgDZaTXavId9z  
   (**KRIMSVET — аудит сайта (Центр Решений) · сверка 2026-12**)
-- 1) сверка Джарвиса · 2) control ChatGPT · 3) сравнение · 4) таблица просили/сделано
-- Генераторы: `generate_audit_gap_pdf.py`, `generate_audit_compare_pdf.py`, `generate_audit_done_table_pdf.py`
+- 1) сверка · 2) ChatGPT · 3) сравнение · 4) просили/сделано · 5) что нужно для остального
+- Генераторы: `generate_audit_{gap,compare,done_table,needs}_pdf.py`
 
 ## 2026-12-10 (PDF: сверка с аудитом)
 - Отчёт `notes/KRIMSVET_audit_gap_2026-12-10.pdf` (2 стр.): этап 1 vs прод, таблица 5, этапы 2–5.
