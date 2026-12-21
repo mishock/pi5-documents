@@ -6,3 +6,7 @@
 **/.venv/
 **/node_modules/
 wireguard/backups/
+
+# VLESS SPACE: ключи клиента только на устройствах
+Проекты/vless-space-vpn/credentials/
+Проекты/vless-space-vpn/downloads/*.json
