@@ -2,6 +2,7 @@
  * CAR 3-750S — бегущая строка на ESP32-C3 Super Mini
  * Обновлено: 2026-12-22
  *
+ * V1.28: IP целиком на табло узкими цифрами, без бегущей строки.
  * V1.27: табло живое при Wi‑Fi; IP крутится до NTP, потом уже точное время.
  * V1.26: STA — скан AiNET/GARAGE, садится на более сильную сеть.
  * V1.25: цифры даты 4×7, день недели по-прежнему 5×7.
@@ -89,6 +90,8 @@ static uint32_t dht_last_ms = 0;
 static uint8_t wifi_sta = 0;
 static uint8_t boot_scroll = 0;
 static uint8_t boot_passes = 0;
+static uint8_t boot_ip_hold = 0;
+static uint8_t ip_layout = 0;
 static uint32_t boot_ip_ms = 0;
 static uint32_t ntp_last_ms = 0;
 static uint8_t ntp_synced = 0;
@@ -109,6 +112,7 @@ static void panel_status(const char *txt)
     time_layout = 0;
     climate_combo = 0;
     date_layout = 0;
+    ip_layout = 0;
     show_pitch = 6;
     text_w = measure_text(show);
     scroll = 0;
@@ -539,6 +543,37 @@ static void draw_time_row(void)
 
 static void draw_date_row(void);
 
+static uint8_t ip_text_w(const char *s)
+{
+    uint8_t w = 0;
+    uint8_t any = 0;
+    for (; *s; s++) {
+        if (any)
+            w = (uint8_t)(w + 1);
+        any = 1;
+        w = (uint8_t)(w + ((*s == '.') ? 1 : 4));
+    }
+    return w;
+}
+
+static void draw_ip_row(void)
+{
+    uint8_t w = ip_text_w(show);
+    int16_t x = (w < COLS) ? (int16_t)((COLS - w) / 2) : 0;
+    for (const char *s = show; *s; s++) {
+        if (*s == '.') {
+            if (x >= 0 && x < COLS) {
+                fb[5][x] = 1;
+                fb[6][x] = 1;
+            }
+            x = (int16_t)(x + 2);
+        } else if (*s >= '0' && *s <= '9') {
+            blit_n4(x, FONT_N4[*s - '0']);
+            x = (int16_t)(x + 5);
+        }
+    }
+}
+
 static void render_show(void)
 {
     clear_fb();
@@ -552,6 +587,10 @@ static void render_show(void)
     }
     if (date_layout && !scrolling) {
         draw_date_row();
+        return;
+    }
+    if (ip_layout) {
+        draw_ip_row();
         return;
     }
     if (!scrolling)
@@ -876,7 +915,7 @@ static void poll_dht(void)
         Serial.print("C ");
         Serial.print(dht_h);
         Serial.println("%");
-        if (show_dht && (!td_cycle() || td_phase == 1 || td_phase == 3))
+        if (!boot_ip_hold && show_dht && (!td_cycle() || td_phase == 1 || td_phase == 3))
             build_show();
     } else {
         dht_ok = 0;
@@ -905,6 +944,7 @@ static void build_show(void)
     time_layout = 0;
     climate_combo = 0;
     date_layout = 0;
+    ip_layout = 0;
     if (td_cycle()) {
         if (td_phase == 0) {
             append_show(msg[0] ? msg : " ");
@@ -1270,7 +1310,7 @@ static void ntp_poll(void)
             Serial.print(tmv.tm_min);
             Serial.print(" tz=");
             Serial.println(tz_min);
-            if (!boot_scroll)
+            if (!boot_scroll && !boot_ip_hold)
                 build_show();
         }
         return;
@@ -1303,14 +1343,18 @@ static void boot_ip_start(void)
     time_layout = 0;
     climate_combo = 0;
     date_layout = 0;
+    ip_layout = 1;
     show_pitch = 6;
-    text_w = measure_text(show);
+    text_w = ip_text_w(show);
     scroll = 0;
-    boot_scroll = 1;
+    boot_scroll = 0;
+    boot_ip_hold = 1;
     boot_passes = 0;
     last_scroll_ms = millis();
     boot_ip_ms = millis();
     render_show();
+    Serial.print("IP SHOW ");
+    Serial.println(show);
 }
 
 static void wifi_start(void)
@@ -1466,7 +1510,7 @@ void setup(void)
     panel_blank();
     blank_until_ms = millis() + 800;
     boot_ip_start();
-    Serial.println("MARQUEE V1.27  CAR 3-750S / ESP32-C3");
+    Serial.println("MARQUEE V1.28  CAR 3-750S / ESP32-C3");
     Serial.print("WEB http://");
     Serial.println(ip_txt);
     Serial.println("Serial: строка + Enter; + быстрее; - медленнее; Z гашение");
@@ -1487,6 +1531,18 @@ void loop(void)
         panel_blank();
         return;
     }
+    if (boot_ip_hold) {
+        uint8_t waited = (uint8_t)((millis() - boot_ip_ms) >= 10000);
+        uint8_t ntp_ok = (uint8_t)(!wifi_sta || ntp_synced || (millis() - boot_ip_ms) >= 20000);
+        if (waited && ntp_ok) {
+            boot_ip_hold = 0;
+            ip_layout = 0;
+            reset_td_cycle();
+            build_show();
+        }
+        scan_once();
+        return;
+    }
     if (boot_scroll) {
         if (millis() - last_scroll_ms >= scroll_ms) {
             last_scroll_ms = millis();
@@ -1494,7 +1550,7 @@ void loop(void)
             if (scroll > (uint16_t)(text_w + COLS)) {
                 boot_passes++;
                 scroll = 0;
-                if (boot_passes >= 2 && (!wifi_sta || ntp_synced || (millis() - boot_ip_ms) >= 20000)) {
+                if (boot_passes >= 2) {
                     boot_scroll = 0;
                     reset_td_cycle();
                     build_show();
