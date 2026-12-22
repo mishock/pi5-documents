@@ -2,6 +2,7 @@
  * CAR 3-750S — бегущая строка на ESP32-C3 Super Mini
  * Обновлено: 2026-12-22
  *
+ * V1.27: табло живое при Wi‑Fi; IP крутится до NTP, потом уже точное время.
  * V1.26: STA — скан AiNET/GARAGE, садится на более сильную сеть.
  * V1.25: цифры даты 4×7, день недели по-прежнему 5×7.
  * V1.24: цифры климата и нолик градуса ниже на 1 пиксель.
@@ -88,6 +89,7 @@ static uint32_t dht_last_ms = 0;
 static uint8_t wifi_sta = 0;
 static uint8_t boot_scroll = 0;
 static uint8_t boot_passes = 0;
+static uint32_t boot_ip_ms = 0;
 static uint32_t ntp_last_ms = 0;
 static uint8_t ntp_synced = 0;
 static char ip_txt[20] = "0.0.0.0";
@@ -96,6 +98,30 @@ static WebServer http(80);
 static Preferences prefs;
 
 static void build_show(void);
+static void scan_once(void);
+static void render_show(void);
+static uint16_t measure_text(const char *s);
+
+static void panel_status(const char *txt)
+{
+    strncpy(show, txt, sizeof(show) - 1);
+    show[sizeof(show) - 1] = 0;
+    time_layout = 0;
+    climate_combo = 0;
+    date_layout = 0;
+    show_pitch = 6;
+    text_w = measure_text(show);
+    scroll = 0;
+    render_show();
+}
+
+static void panel_pump(uint32_t ms)
+{
+    uint32_t t0 = millis();
+    do {
+        scan_once();
+    } while ((millis() - t0) < ms);
+}
 
 /* 5x7, бит 0x10 = левый столбец. Индекс: ASCII 32..90 + кириллица отдельно. */
 static const uint8_t FONT_ASCII[][7] = {
@@ -1197,12 +1223,13 @@ static uint8_t wifi_try(const char *ssid)
     Serial.print("STA ");
     Serial.println(ssid);
     WiFi.disconnect(false, false);
-    delay(80);
+    panel_pump(80);
     WiFi.mode(WIFI_STA);
+    panel_status(ssid);
     WiFi.begin(ssid, STA_PASS);
     uint32_t t0 = millis();
     while (WiFi.status() != WL_CONNECTED && (millis() - t0) < 12000)
-        delay(200);
+        panel_pump(40);
     if (WiFi.status() == WL_CONNECTED) {
         Serial.print("STA rssi ");
         Serial.println(WiFi.RSSI());
@@ -1282,6 +1309,7 @@ static void boot_ip_start(void)
     boot_scroll = 1;
     boot_passes = 0;
     last_scroll_ms = millis();
+    boot_ip_ms = millis();
     render_show();
 }
 
@@ -1292,8 +1320,13 @@ static void wifi_start(void)
     WiFi.mode(WIFI_STA);
     WiFi.setSleep(false);
     WiFi.disconnect(true, false);
-    delay(50);
-    int nscan = WiFi.scanNetworks(false, false);
+    panel_status("WIFI");
+    panel_pump(50);
+    WiFi.scanNetworks(true, false);
+    int nscan = WIFI_SCAN_RUNNING;
+    uint32_t scan_t0 = millis();
+    while ((nscan = WiFi.scanComplete()) == WIFI_SCAN_RUNNING && (millis() - scan_t0) < 8000)
+        scan_once();
     int8_t r1 = -127;
     int8_t r2 = -127;
     if (nscan > 0) {
@@ -1427,13 +1460,13 @@ void setup(void)
         reset_td_cycle();
         build_show();
     }
-    delay(2000);
+    panel_pump(2000);
     poll_dht();
     wifi_start();
     panel_blank();
     blank_until_ms = millis() + 800;
     boot_ip_start();
-    Serial.println("MARQUEE V1.26  CAR 3-750S / ESP32-C3");
+    Serial.println("MARQUEE V1.27  CAR 3-750S / ESP32-C3");
     Serial.print("WEB http://");
     Serial.println(ip_txt);
     Serial.println("Serial: строка + Enter; + быстрее; - медленнее; Z гашение");
@@ -1461,7 +1494,7 @@ void loop(void)
             if (scroll > (uint16_t)(text_w + COLS)) {
                 boot_passes++;
                 scroll = 0;
-                if (boot_passes >= 2) {
+                if (boot_passes >= 2 && (!wifi_sta || ntp_synced || (millis() - boot_ip_ms) >= 20000)) {
                     boot_scroll = 0;
                     reset_td_cycle();
                     build_show();
