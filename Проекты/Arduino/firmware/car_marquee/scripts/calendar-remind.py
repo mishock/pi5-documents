@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Каждый час: события Google Calendar и праздники РФ → бегущая строка на CAR 3-750S.
+# Каждый час: только сегодняшние события Google Calendar и праздники РФ → табло CAR 3-750S.
 # Обновлено: 2026-12-22
 from __future__ import annotations
 
@@ -125,12 +125,8 @@ def fetch_calendar(token: str, calendar_id: str, tmin: str, tmax: str) -> list[d
 def fetch_events(token: str) -> list[dict]:
     now = datetime.now(MSK)
     day0 = now.replace(hour=0, minute=0, second=0, microsecond=0)
-    if now.month == 12:
-        month_end = datetime(now.year + 1, 1, 1, tzinfo=MSK)
-    else:
-        month_end = datetime(now.year, now.month + 1, 1, tzinfo=MSK)
     tmin = day0.isoformat()
-    tmax = month_end.isoformat()
+    tmax = (day0 + timedelta(days=1)).isoformat()
     seen = set()
     out = []
     for calendar_id in CALENDARS:
@@ -169,21 +165,23 @@ def event_day(ev: dict) -> str:
     return start.get("date") or ""
 
 
+def event_covers_today(ev: dict, today: str) -> bool:
+    start = ev.get("start") or {}
+    end = ev.get("end") or {}
+    if start.get("date"):
+        start_day = start.get("date") or ""
+        end_day = end.get("date") or start_day
+        return start_day <= today < end_day
+    return event_day(ev) == today
+
+
 def build_line(events: list[dict]) -> str:
-    if not events:
-        return "СЕГОДНЯ ПЛАНОВ НЕТ"
     today = datetime.now(MSK).strftime("%Y-%m-%d")
-    today_parts = [fmt_event(ev) for ev in events if event_day(ev) == today]
-    month_parts = [fmt_event(ev) for ev in events if event_day(ev) != today]
-    parts = []
-    if today_parts:
-        parts.append("СЕГОДНЯ " + "  ".join(today_parts))
-    else:
-        parts.append("СЕГОДНЯ ПЛАНОВ НЕТ")
-    if month_parts:
-        parts.append("МЕСЯЦ " + "  ".join(month_parts))
-    line = "   ".join(parts)
-    return line[:160]
+    today_events = [ev for ev in events if event_covers_today(ev, today)]
+    if not today_events:
+        return "СЕГОДНЯ ПЛАНОВ НЕТ"
+    parts = [fmt_event(ev) for ev in today_events]
+    return ("СЕГОДНЯ " + "  ".join(parts))[:160]
 
 
 def push_panel(text: str) -> str:
