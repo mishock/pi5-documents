@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Каждый час: ближайшие события Google Calendar → бегущая строка на CAR 3-750S.
+# Каждый час: события Google Calendar и праздники РФ → бегущая строка на CAR 3-750S.
 # Обновлено: 2026-12-22
 from __future__ import annotations
 
@@ -19,6 +19,10 @@ PROXY = os.environ.get("GOOGLE_MCP_PROXY", "socks5h://127.0.0.1:10808")
 PANEL = os.environ.get("MARQUEE_URL", "http://10.0.20.80")
 PI3 = os.environ.get("PI3_SSH", "pi3")
 LOG = os.path.expanduser("~/logs/car-marquee-calendar.log")
+CALENDARS = (
+    "primary",
+    "ru.russian#holiday@group.v.calendar.google.com",
+)
 
 
 def log(msg: str) -> None:
@@ -87,30 +91,52 @@ def access_token() -> str:
     return tok["access_token"]
 
 
-def fetch_events(token: str) -> list[dict]:
-    now = datetime.now(MSK)
-    tmin = now.isoformat()
-    tmax = (now + timedelta(days=7)).isoformat()
+def event_sort_key(ev: dict) -> str:
+    start = ev.get("start") or {}
+    return start.get("dateTime") or start.get("date") or ""
+
+
+def fetch_calendar(token: str, calendar_id: str, tmin: str, tmax: str) -> list[dict]:
     q = urllib.parse.urlencode(
         {
-            "maxResults": 8,
+            "maxResults": 12,
             "singleEvents": "true",
             "orderBy": "startTime",
             "timeMin": tmin,
             "timeMax": tmax,
         }
     )
+    cid = urllib.parse.quote(calendar_id, safe="")
     raw = curl(
         [
             "-H",
             "Authorization: Bearer " + token,
-            "https://www.googleapis.com/calendar/v3/calendars/primary/events?" + q,
+            "https://www.googleapis.com/calendar/v3/calendars/" + cid + "/events?" + q,
         ]
     )
     data = json.loads(raw)
     if "error" in data:
-        raise RuntimeError("calendar: " + str(data["error"].get("message", "ошибка"))[:160])
+        raise RuntimeError(
+            "calendar %s: %s" % (calendar_id, str(data["error"].get("message", "ошибка"))[:120])
+        )
     return list(data.get("items") or [])
+
+
+def fetch_events(token: str) -> list[dict]:
+    now = datetime.now(MSK)
+    tmin = now.isoformat()
+    tmax = (now + timedelta(days=14)).isoformat()
+    seen = set()
+    out = []
+    for calendar_id in CALENDARS:
+        for ev in fetch_calendar(token, calendar_id, tmin, tmax):
+            key = (event_sort_key(ev), (ev.get("summary") or "").strip().lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(ev)
+    out.sort(key=event_sort_key)
+    return out
 
 
 def fmt_event(ev: dict) -> str:
@@ -133,7 +159,7 @@ def fmt_event(ev: dict) -> str:
 def build_line(events: list[dict]) -> str:
     if not events:
         return "КАЛЕНДАРЬ СВОБОДЕН"
-    parts = [fmt_event(ev) for ev in events[:3]]
+    parts = [fmt_event(ev) for ev in events[:4]]
     line = "КАЛЕНДАРЬ  " + "   ".join(parts)
     return line[:160]
 
