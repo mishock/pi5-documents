@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Каждый час: только сегодняшние события Google Calendar и праздники РФ → табло CAR 3-750S.
+# Каждые 10 минут: только сегодняшние события Google Calendar и праздники РФ → табло CAR 3-750S.
 # Обновлено: 2026-12-22
 from __future__ import annotations
 
