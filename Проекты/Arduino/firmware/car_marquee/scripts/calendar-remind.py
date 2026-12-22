@@ -124,8 +124,13 @@ def fetch_calendar(token: str, calendar_id: str, tmin: str, tmax: str) -> list[d
 
 def fetch_events(token: str) -> list[dict]:
     now = datetime.now(MSK)
-    tmin = now.isoformat()
-    tmax = (now + timedelta(days=14)).isoformat()
+    day0 = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    if now.month == 12:
+        month_end = datetime(now.year + 1, 1, 1, tzinfo=MSK)
+    else:
+        month_end = datetime(now.year, now.month + 1, 1, tzinfo=MSK)
+    tmin = day0.isoformat()
+    tmax = month_end.isoformat()
     seen = set()
     out = []
     for calendar_id in CALENDARS:
@@ -156,11 +161,28 @@ def fmt_event(ev: dict) -> str:
     return " ".join(text.split())
 
 
+def event_day(ev: dict) -> str:
+    start = ev.get("start") or {}
+    if start.get("dateTime"):
+        dt = datetime.fromisoformat(start["dateTime"].replace("Z", "+00:00")).astimezone(MSK)
+        return dt.strftime("%Y-%m-%d")
+    return start.get("date") or ""
+
+
 def build_line(events: list[dict]) -> str:
     if not events:
-        return "КАЛЕНДАРЬ СВОБОДЕН"
-    parts = [fmt_event(ev) for ev in events[:4]]
-    line = "КАЛЕНДАРЬ  " + "   ".join(parts)
+        return "СЕГОДНЯ ПЛАНОВ НЕТ"
+    today = datetime.now(MSK).strftime("%Y-%m-%d")
+    today_parts = [fmt_event(ev) for ev in events if event_day(ev) == today]
+    month_parts = [fmt_event(ev) for ev in events if event_day(ev) != today]
+    parts = []
+    if today_parts:
+        parts.append("СЕГОДНЯ " + "  ".join(today_parts))
+    else:
+        parts.append("СЕГОДНЯ ПЛАНОВ НЕТ")
+    if month_parts:
+        parts.append("МЕСЯЦ " + "  ".join(month_parts))
+    line = "   ".join(parts)
     return line[:160]
 
 
