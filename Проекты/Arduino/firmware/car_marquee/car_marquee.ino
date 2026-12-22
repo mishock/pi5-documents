@@ -2,6 +2,7 @@
  * CAR 3-750S — бегущая строка на ESP32-C3 Super Mini
  * Обновлено: 2026-12-22
  *
+ * V1.29: напоминание календаря бегущей строкой, запрос /remind.
  * V1.28: IP целиком на табло узкими цифрами, без бегущей строки.
  * V1.27: табло живое при Wi‑Fi; IP крутится до NTP, потом уже точное время.
  * V1.26: STA — скан AiNET/GARAGE, садится на более сильную сеть.
@@ -93,6 +94,10 @@ static uint8_t boot_passes = 0;
 static uint8_t boot_ip_hold = 0;
 static uint8_t ip_layout = 0;
 static uint32_t boot_ip_ms = 0;
+static uint8_t remind_on = 0;
+static uint8_t remind_passes = 0;
+static uint8_t remind_pending = 0;
+static char remind[161];
 static uint32_t ntp_last_ms = 0;
 static uint8_t ntp_synced = 0;
 static char ip_txt[20] = "0.0.0.0";
@@ -578,7 +583,7 @@ static void render_show(void)
 {
     clear_fb();
     int16_t x;
-    uint8_t scrolling = (uint8_t)(boot_scroll || (td_cycle() && td_phase == 0 && show_txt && text_w > COLS) || (!td_cycle() && text_w > COLS));
+    uint8_t scrolling = (uint8_t)(boot_scroll || remind_on || (td_cycle() && td_phase == 0 && show_txt && text_w > COLS) || (!td_cycle() && text_w > COLS));
     if (time_layout && !scrolling) {
         draw_time_row();
         if (climate_combo)
@@ -915,7 +920,7 @@ static void poll_dht(void)
         Serial.print("C ");
         Serial.print(dht_h);
         Serial.println("%");
-        if (!boot_ip_hold && show_dht && (!td_cycle() || td_phase == 1 || td_phase == 3))
+        if (!boot_ip_hold && !remind_on && show_dht && (!td_cycle() || td_phase == 1 || td_phase == 3))
             build_show();
     } else {
         dht_ok = 0;
@@ -1310,7 +1315,7 @@ static void ntp_poll(void)
             Serial.print(tmv.tm_min);
             Serial.print(" tz=");
             Serial.println(tz_min);
-            if (!boot_scroll && !boot_ip_hold)
+            if (!boot_scroll && !boot_ip_hold && !remind_on)
                 build_show();
         }
         return;
@@ -1318,6 +1323,47 @@ static void ntp_poll(void)
     if (millis() - ntp_last_ms > 15000) {
         ntp_start();
     }
+}
+
+static void remind_begin(void)
+{
+    strncpy(show, remind, sizeof(show) - 1);
+    show[sizeof(show) - 1] = 0;
+    if (!show[0])
+        strncpy(show, " ", sizeof(show) - 1);
+    time_layout = 0;
+    climate_combo = 0;
+    date_layout = 0;
+    ip_layout = 0;
+    show_pitch = 6;
+    text_w = measure_text(show);
+    scroll = 0;
+    remind_on = 1;
+    remind_passes = 0;
+    remind_pending = 0;
+    last_scroll_ms = millis();
+    render_show();
+    Serial.print("REMIND ");
+    Serial.println(show);
+}
+
+static void handle_remind(void)
+{
+    String t = http.hasArg("t") ? http.arg("t") : "";
+    t.trim();
+    if (!t.length()) {
+        http.send(400, "text/plain; charset=utf-8", "нет текста");
+        return;
+    }
+    strncpy(remind, t.c_str(), sizeof(remind) - 1);
+    remind[sizeof(remind) - 1] = 0;
+    if (boot_ip_hold) {
+        remind_pending = 1;
+        http.send(200, "text/plain; charset=utf-8", "очередь");
+        return;
+    }
+    remind_begin();
+    http.send(200, "text/plain; charset=utf-8", "OK");
 }
 
 static void handle_clock(void)
@@ -1420,6 +1466,8 @@ static void wifi_start(void)
     http.on("/set", HTTP_POST, handle_set);
     http.on("/sync", HTTP_GET, handle_sync);
     http.on("/clock", HTTP_GET, handle_clock);
+    http.on("/remind", HTTP_GET, handle_remind);
+    http.on("/remind", HTTP_POST, handle_remind);
     http.begin();
 }
 
@@ -1510,7 +1558,7 @@ void setup(void)
     panel_blank();
     blank_until_ms = millis() + 800;
     boot_ip_start();
-    Serial.println("MARQUEE V1.28  CAR 3-750S / ESP32-C3");
+    Serial.println("MARQUEE V1.29  CAR 3-750S / ESP32-C3");
     Serial.print("WEB http://");
     Serial.println(ip_txt);
     Serial.println("Serial: строка + Enter; + быстрее; - медленнее; Z гашение");
@@ -1537,8 +1585,33 @@ void loop(void)
         if (waited && ntp_ok) {
             boot_ip_hold = 0;
             ip_layout = 0;
-            reset_td_cycle();
-            build_show();
+            if (remind_pending) {
+                remind_begin();
+            } else {
+                reset_td_cycle();
+                build_show();
+            }
+        }
+        scan_once();
+        return;
+    }
+    if (remind_on) {
+        if (millis() - last_scroll_ms >= scroll_ms) {
+            last_scroll_ms = millis();
+            scroll++;
+            if (scroll > (uint16_t)(text_w + COLS)) {
+                remind_passes++;
+                scroll = 0;
+                if (remind_passes >= 2) {
+                    remind_on = 0;
+                    reset_td_cycle();
+                    build_show();
+                } else {
+                    render_show();
+                }
+            } else {
+                render_show();
+            }
         }
         scan_once();
         return;
