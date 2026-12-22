@@ -2,6 +2,7 @@
  * CAR 3-750S — бегущая строка на ESP32-C3 Super Mini
  * Обновлено: 2026-12-22
  *
+ * V1.30: сначала время+климат, потом дата, потом календарь. /remind только сохраняет строку.
  * V1.29: напоминание календаря бегущей строкой, запрос /remind.
  * V1.28: IP целиком на табло узкими цифрами, без бегущей строки.
  * V1.27: табло живое при Wi‑Fi; IP крутится до NTP, потом уже точное время.
@@ -81,8 +82,8 @@ static uint8_t time_layout = 0;
 static uint8_t climate_combo = 0;
 static uint8_t date_layout = 0;
 static uint8_t hold_txt_s = 5;
-static uint8_t hold_time_s = 15;
-static uint8_t hold_date_s = 2;
+static uint8_t hold_time_s = 20;
+static uint8_t hold_date_s = 4;
 static uint8_t hold_hum_s = 3;
 static uint8_t dht_ok = 0;
 static int16_t dht_t = 0;
@@ -527,9 +528,14 @@ static uint8_t page_count(void)
     return (uint8_t)(show_txt + show_time + show_date + show_dht);
 }
 
+static uint8_t cal_present(void)
+{
+    return (uint8_t)(remind[0] != 0);
+}
+
 static uint8_t td_cycle(void)
 {
-    return (uint8_t)((show_time && show_date) || (show_dht && page_count() > 1));
+    return (uint8_t)((show_time && show_date) || (show_dht && page_count() > 1) || cal_present());
 }
 
 /* ЧЧ:ММ: между цифрами 1 px, от мигающих точек по 2 px. Точки — одна колонка. */
@@ -583,7 +589,7 @@ static void render_show(void)
 {
     clear_fb();
     int16_t x;
-    uint8_t scrolling = (uint8_t)(boot_scroll || remind_on || (td_cycle() && td_phase == 0 && show_txt && text_w > COLS) || (!td_cycle() && text_w > COLS));
+    uint8_t scrolling = (uint8_t)(boot_scroll || remind_on || (td_cycle() && td_phase == 0 && (show_txt || cal_present()) && text_w > COLS) || (!td_cycle() && text_w > COLS));
     if (time_layout && !scrolling) {
         draw_time_row();
         if (climate_combo)
@@ -745,30 +751,43 @@ static void fill_dht(char *part, size_t n)
     }
 }
 
+static uint8_t phase_enabled(uint8_t p)
+{
+    if (p == 1 && show_time)
+        return 1;
+    if (p == 2 && show_date)
+        return 1;
+    if (p == 0 && (show_txt || cal_present()))
+        return 1;
+    if (p == 3 && show_dht && !show_time)
+        return 1;
+    return 0;
+}
+
 static uint8_t first_enabled_phase(void)
 {
-    if (show_txt)
-        return 0;
-    if (show_time)
+    if (phase_enabled(1))
         return 1;
-    if (show_date)
+    if (phase_enabled(2))
         return 2;
+    if (phase_enabled(0))
+        return 0;
     return 3;
 }
 
 static uint8_t next_enabled_phase(uint8_t cur)
 {
-    uint8_t p = cur;
-    for (uint8_t i = 0; i < 4; i++) {
-        p = (uint8_t)((p + 1) & 3);
-        if (p == 0 && show_txt)
-            return 0;
-        if (p == 1 && show_time)
-            return 1;
-        if (p == 2 && show_date)
-            return 2;
-        if (p == 3 && show_dht && !show_time)
-            return 3;
+    static const uint8_t ORDER[4] = {1, 2, 0, 3};
+    uint8_t i;
+    uint8_t start = 0;
+    for (i = 0; i < 4; i++) {
+        if (ORDER[i] == cur)
+            start = i;
+    }
+    for (i = 1; i <= 4; i++) {
+        uint8_t p = ORDER[(uint8_t)((start + i) & 3)];
+        if (phase_enabled(p))
+            return p;
     }
     return first_enabled_phase();
 }
@@ -952,7 +971,10 @@ static void build_show(void)
     ip_layout = 0;
     if (td_cycle()) {
         if (td_phase == 0) {
-            append_show(msg[0] ? msg : " ");
+            if (cal_present())
+                append_show(remind);
+            else
+                append_show(msg[0] ? msg : " ");
         } else if (td_phase == 1) {
             fill_time(part, sizeof(part));
             time_layout = 1;
@@ -1357,12 +1379,10 @@ static void handle_remind(void)
     }
     strncpy(remind, t.c_str(), sizeof(remind) - 1);
     remind[sizeof(remind) - 1] = 0;
-    if (boot_ip_hold) {
-        remind_pending = 1;
-        http.send(200, "text/plain; charset=utf-8", "очередь");
-        return;
-    }
-    remind_begin();
+    prefs.putString("cal", remind);
+    remind_pending = 0;
+    Serial.print("CAL ");
+    Serial.println(remind);
     http.send(200, "text/plain; charset=utf-8", "OK");
 }
 
@@ -1540,8 +1560,13 @@ void setup(void)
             tz_min = 180;
         apply_brightness(prefs.getUChar("bri", 8));
         hold_txt_s = clamp_u8(prefs.getUChar("h_txt", 5), 1, 30);
-        hold_time_s = clamp_u8(prefs.getUChar("h_tm", 15), 1, 60);
-        hold_date_s = clamp_u8(prefs.getUChar("h_dt", 2), 1, 30);
+        hold_time_s = clamp_u8(prefs.getUChar("h_tm", 20), 1, 60);
+        hold_date_s = clamp_u8(prefs.getUChar("h_dt", 4), 1, 30);
+        {
+            String cal = prefs.getString("cal", "");
+            strncpy(remind, cal.c_str(), sizeof(remind) - 1);
+            remind[sizeof(remind) - 1] = 0;
+        }
         hold_hum_s = clamp_u8(prefs.getUChar("h_hum", 3), 1, 30);
         if (!show_txt && !show_time && !show_date && !show_dht)
             show_txt = 1;
@@ -1558,7 +1583,7 @@ void setup(void)
     panel_blank();
     blank_until_ms = millis() + 800;
     boot_ip_start();
-    Serial.println("MARQUEE V1.29  CAR 3-750S / ESP32-C3");
+    Serial.println("MARQUEE V1.30  CAR 3-750S / ESP32-C3");
     Serial.print("WEB http://");
     Serial.println(ip_txt);
     Serial.println("Serial: строка + Enter; + быстрее; - медленнее; Z гашение");
