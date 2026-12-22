@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Таймер: каждый час напоминание календаря на LED-панель CAR 3-750S.
+# Таймер: каждые 10 минут календарь на LED-панель CAR 3-750S.
 # Обновлено: 2026-12-22
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
@@ -21,12 +21,12 @@ EOF
 
 cat > "$UNIT_DIR/car-marquee-calendar.timer" << EOF
 [Unit]
-Description=Каждый час слать календарь на LED-панель
+Description=Каждые 10 минут слать календарь на LED-панель
 
 [Timer]
-OnCalendar=*-*-* *:00:00
+OnCalendar=*-*-* *:00/10:00
 Persistent=true
-RandomizedDelaySec=20
+RandomizedDelaySec=15
 
 [Install]
 WantedBy=timers.target

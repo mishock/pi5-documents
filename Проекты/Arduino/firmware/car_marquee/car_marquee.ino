@@ -2,6 +2,7 @@
  * CAR 3-750S — бегущая строка на ESP32-C3 Super Mini
  * Обновлено: 2026-12-22
  *
+ * V1.31: календарь на табло раз в 10 минут, и без планов, и в день праздника.
  * V1.30: сначала время+климат, потом дата, потом календарь. /remind только сохраняет строку.
  * V1.29: напоминание календаря бегущей строкой, запрос /remind.
  * V1.28: IP целиком на табло узкими цифрами, без бегущей строки.
@@ -99,6 +100,8 @@ static uint8_t remind_on = 0;
 static uint8_t remind_passes = 0;
 static uint8_t remind_pending = 0;
 static char remind[161];
+static uint32_t cal_show_ms = 0;
+static const uint32_t CAL_EVERY_MS = 10UL * 60UL * 1000UL;
 static uint32_t ntp_last_ms = 0;
 static uint8_t ntp_synced = 0;
 static char ip_txt[20] = "0.0.0.0";
@@ -535,7 +538,7 @@ static uint8_t cal_present(void)
 
 static uint8_t td_cycle(void)
 {
-    return (uint8_t)((show_time && show_date) || (show_dht && page_count() > 1) || cal_present());
+    return (uint8_t)((show_time && show_date) || (show_dht && page_count() > 1));
 }
 
 /* ЧЧ:ММ: между цифрами 1 px, от мигающих точек по 2 px. Точки — одна колонка. */
@@ -589,7 +592,7 @@ static void render_show(void)
 {
     clear_fb();
     int16_t x;
-    uint8_t scrolling = (uint8_t)(boot_scroll || remind_on || (td_cycle() && td_phase == 0 && (show_txt || cal_present()) && text_w > COLS) || (!td_cycle() && text_w > COLS));
+    uint8_t scrolling = (uint8_t)(boot_scroll || remind_on || (td_cycle() && td_phase == 0 && show_txt && text_w > COLS) || (!td_cycle() && text_w > COLS));
     if (time_layout && !scrolling) {
         draw_time_row();
         if (climate_combo)
@@ -757,7 +760,7 @@ static uint8_t phase_enabled(uint8_t p)
         return 1;
     if (p == 2 && show_date)
         return 1;
-    if (p == 0 && (show_txt || cal_present()))
+    if (p == 0 && show_txt)
         return 1;
     if (p == 3 && show_dht && !show_time)
         return 1;
@@ -1583,7 +1586,7 @@ void setup(void)
     panel_blank();
     blank_until_ms = millis() + 800;
     boot_ip_start();
-    Serial.println("MARQUEE V1.30  CAR 3-750S / ESP32-C3");
+    Serial.println("MARQUEE V1.31  CAR 3-750S / ESP32-C3");
     Serial.print("WEB http://");
     Serial.println(ip_txt);
     Serial.println("Serial: строка + Enter; + быстрее; - медленнее; Z гашение");
@@ -1610,7 +1613,8 @@ void loop(void)
         if (waited && ntp_ok) {
             boot_ip_hold = 0;
             ip_layout = 0;
-            if (remind_pending) {
+            cal_show_ms = millis();
+            if (cal_present()) {
                 remind_begin();
             } else {
                 reset_td_cycle();
@@ -1619,6 +1623,10 @@ void loop(void)
         }
         scan_once();
         return;
+    }
+    if (!boot_ip_hold && !remind_on && cal_present() && (millis() - cal_show_ms) >= CAL_EVERY_MS) {
+        cal_show_ms = millis();
+        remind_begin();
     }
     if (remind_on) {
         if (millis() - last_scroll_ms >= scroll_ms) {
