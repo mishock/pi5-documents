@@ -1,7 +1,8 @@
 /*
  * CAR 3-750S — бегущая строка на ESP32-C3 Super Mini
- * Обновлено: 2026-12-22
+ * Обновлено: 2026-12-23
  *
+ * V1.32: календарь через раз после даты, не по таймеру 10 минут.
  * V1.31: календарь на табло раз в 10 минут, и без планов, и в день праздника.
  * V1.30: сначала время+климат, потом дата, потом календарь. /remind только сохраняет строку.
  * V1.29: напоминание календаря бегущей строкой, запрос /remind.
@@ -100,8 +101,7 @@ static uint8_t remind_on = 0;
 static uint8_t remind_passes = 0;
 static uint8_t remind_pending = 0;
 static char remind[161];
-static uint32_t cal_show_ms = 0;
-static const uint32_t CAL_EVERY_MS = 10UL * 60UL * 1000UL;
+static uint8_t date_shows = 0;
 static uint32_t ntp_last_ms = 0;
 static uint8_t ntp_synced = 0;
 static char ip_txt[20] = "0.0.0.0";
@@ -1586,7 +1586,7 @@ void setup(void)
     panel_blank();
     blank_until_ms = millis() + 800;
     boot_ip_start();
-    Serial.println("MARQUEE V1.31  CAR 3-750S / ESP32-C3");
+    Serial.println("MARQUEE V1.32  CAR 3-750S / ESP32-C3");
     Serial.print("WEB http://");
     Serial.println(ip_txt);
     Serial.println("Serial: строка + Enter; + быстрее; - медленнее; Z гашение");
@@ -1613,20 +1613,11 @@ void loop(void)
         if (waited && ntp_ok) {
             boot_ip_hold = 0;
             ip_layout = 0;
-            cal_show_ms = millis();
-            if (cal_present()) {
-                remind_begin();
-            } else {
-                reset_td_cycle();
-                build_show();
-            }
+            reset_td_cycle();
+            build_show();
         }
         scan_once();
         return;
-    }
-    if (!boot_ip_hold && !remind_on && cal_present() && (millis() - cal_show_ms) >= CAL_EVERY_MS) {
-        cal_show_ms = millis();
-        remind_begin();
     }
     if (remind_on) {
         if (millis() - last_scroll_ms >= scroll_ms) {
@@ -1699,6 +1690,16 @@ void loop(void)
                 build_show();
             }
         } else if (millis() - td_phase_ms >= phase_hold_ms(td_phase)) {
+            if (td_phase == 2 && cal_present()) {
+                date_shows++;
+                Serial.print("DATE ");
+                Serial.println(date_shows);
+                if ((date_shows & 1) == 0) {
+                    remind_begin();
+                    scan_once();
+                    return;
+                }
+            }
             uint8_t nxt = next_enabled_phase(td_phase);
             if (nxt == first_enabled_phase())
                 reset_td_cycle();
