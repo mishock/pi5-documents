@@ -1,6 +1,6 @@
 # car_marquee — бегущая строка CAR 3-750S
 
-Обновлено: 2026-12-23 (V1.32)
+Обновлено: 2026-12-23 (календарь с Pi 3)
 
 ## Назначение
 
@@ -76,7 +76,7 @@ GPIO8 (LED) и GPIO9 (BOOT) не использовать.
 4. Текст → **Показать**. Ползунки — скорость, яркость 1…10 и секунды экранов: текст, время, дата, влажность. Настройки пишутся в память C3.
 5. Датчик DHT11: пока нет данных — опрос раз в 2 с, после успеха раз в 10 с. На странице при ошибке виден шаг и уровень GPIO2. Десятые доли DHT11 не считать кадром DHT22.
 
-Pi 5 каждые 10 минут обновляет строку календаря на панели, но само табло показывает её не по таймеру: после даты через раз. Порядок: время с климатом, дата, снова время с климатом, дата, затем календарь. Так и для `СЕГОДНЯ ПЛАНОВ НЕТ`, и для планов или праздников этого дня. Таймер: `car-marquee-calendar.timer`. Лог: `~/logs/car-marquee-calendar.log`.
+Pi 3 каждые 10 минут сам читает Google Calendar и кладёт строку на панель. Pi 5 для этого не нужен: если пятёрка офлайн, табло продолжает получать календарь. Само табло показывает строку не по таймеру, а через раз после даты. Порядок: время с климатом, дата, снова время с климатом, дата, затем календарь. Так и для `СЕГОДНЯ ПЛАНОВ НЕТ`, и для планов или праздников этого дня. Таймер на Pi 3: `car-marquee-calendar.timer`. Лог на Pi 3: `~/logs/car-marquee-calendar.log`. USB для этого не нужен, табло в сети `10.0.20.80`.
 
 USB Serial **115200** по-прежнему: строка + Enter, `+` / `-`, `Z` — погасить/вернуть табло.
 
@@ -91,8 +91,9 @@ bash /home/pi/Документы/Проекты/Arduino/firmware/car_marquee/scr
 bash /home/pi/Документы/Проекты/Arduino/firmware/car_marquee/scripts/flash.sh
 ARDUINO_PORT=/dev/ttyACM0 bash /home/pi/Документы/Проекты/Arduino/firmware/car_marquee/scripts/flash.sh
 pio device monitor -b 115200
-bash /home/pi/Документы/Проекты/Arduino/firmware/car_marquee/scripts/install-calendar-remind.sh
-python3 /home/pi/Документы/Проекты/Arduino/firmware/car_marquee/scripts/calendar-remind.py
+bash /home/pi/Documents/Проекты/Arduino/firmware/car_marquee/scripts/install-calendar-remind.sh
+# таймер живёт на Pi 3; ручной прогон тоже там:
+# ssh pi3 python3 ~/.local/share/car-marquee/calendar-remind.py
 ```
 
 На Pi 3 заливать на **115200** со stub и сжатием (`esptool … -b 115200 write-flash -z`): на 460800 USB обрывается.
