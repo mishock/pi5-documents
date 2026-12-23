@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Каждые 10 минут: только сегодняшние события Google Calendar и праздники РФ → табло CAR 3-750S.
-# Обновлено: 2026-12-22
+# Запуск на Pi 3: панель в той же сети, Pi 5 не участвует.
+# Обновлено: 2026-12-23
 from __future__ import annotations
 
 import json
@@ -184,7 +185,22 @@ def build_line(events: list[dict]) -> str:
     return ("СЕГОДНЯ " + "  ".join(parts))[:160]
 
 
+def push_direct(text: str) -> str:
+    url = PANEL.rstrip("/") + "/remind?" + urllib.parse.urlencode({"t": text})
+    r = subprocess.run(
+        ["curl", "-sS", "-m", "8", url],
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout or "curl fail").strip()[:200])
+    return (r.stdout or "").strip()
+
+
 def push_panel(text: str) -> str:
+    # Pi 3 (hostname pi) сам в сети гаража и ходит на табло напрямую.
+    if os.environ.get("MARQUEE_DIRECT") == "1" or os.uname().nodename == "pi":
+        return push_direct(text)
     remote = "curl -sS -m 8 -G --data-urlencode {} {}".format(
         shlex.quote("t=" + text),
         shlex.quote(PANEL.rstrip("/") + "/remind"),
