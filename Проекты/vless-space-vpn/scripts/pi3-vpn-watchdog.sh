@@ -1,6 +1,7 @@
 #!/bin/bash
-# Pi3: VPN = systemd xray. Обновлено: 2026-12-21
-# space: SOCKS должен вернуть любой рабочий выход (пул NL).
+# Pi3: VPN = systemd xray. Обновлено: 2026-12-24
+# space: SOCKS должен вернуть любой рабочий выход.
+# Если текущий узел VLESS SPACE мёртв — vless-space-rotate ensure берёт другую локацию.
 # primary: ожидается Cursor_Cloud 130.17.8.47.
 set -euo pipefail
 LOG="${HOME}/.local/share/cursor-agent/pi3-vpn-watchdog.log"
@@ -103,6 +104,22 @@ echo "mode=${VPN_MODE} xray_exit=${xray_ip} netbird10809=${nb} fix=${fix}"
 if exit_ok "$xray_ip" && { [[ "$nb" == "skip" ]] || exit_ok "$nb"; }; then
   echo "OK"
   exit 0
+fi
+
+if [[ "$VPN_MODE" == "space" && -x /home/pi/bin/vless-space-rotate ]]; then
+  echo "WARN: space FAIL — пробую другую локацию VLESS SPACE"
+  if /home/pi/bin/vless-space-rotate ensure; then
+    xray_ip="$(socks_ip socks5h://127.0.0.1:10808)"
+    [[ -n "$xray_ip" ]] || xray_ip="?"
+    if ss -ltn | grep -q "100.102.186.61:10809"; then
+      nb="$(socks_ip socks5h://100.102.186.61:10809)"
+      [[ -n "$nb" ]] || nb="?"
+    fi
+    if exit_ok "$xray_ip" && { [[ "$nb" == "skip" ]] || exit_ok "$nb"; }; then
+      echo "OK after rotate exit=${xray_ip}"
+      exit 0
+    fi
+  fi
 fi
 
 problems=()

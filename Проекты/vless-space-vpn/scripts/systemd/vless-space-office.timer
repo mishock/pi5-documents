@@ -1,0 +1,10 @@
+[Unit]
+Description=VLESS SPACE: офисный VPN каждые 10 минут
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

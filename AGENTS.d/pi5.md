@@ -99,4 +99,7 @@
 - 2026-11-18T15:32+03:00 Fornex Etizer СНЯТ. Запасной VPN = VLESS SPACE (vpn-switch space). Офис Keenetic на space. Архив: Проекты/fornex-vpn-etizer/RETIRED.md
 - 2026-11-18T15:38+03:00 Pi3 и Pi5 посажены на VLESS SPACE (vpn-active=space).
 - 2026-11-18T15:45+03:00 Kali посажена на VLESS SPACE (vpn-switch space, ~/vpn/xray-kali).
-- 2026-11-23T17:48:00+03:00 Bybit автотрейдер: картбланш на весь свободный USDT депозита (было max 10 USDT/сделку). use_all_usdt=true, max_usdt_per_trade=all, allow_parallel=false, deploy_all=true. Конфиг: Documents/.cursor/data/bybit-auto-confirm.json. Таймер bybit-auto-trader.timer.
+
+- 2026-12-08T10:43:40+03:00 **ЖЁСТКО Pi5: браузер агента = Obscura** (не Chromium). Бинарь `~/bin/obscura` v0.2.8 stealth; MCP `obscura` → `~/bin/obscura-mcp-start.sh`; канон `Documents/Проекты/obscura/`; правило `obscura-browser-instead-of-chromium.mdc`.
+
+- 2026-12-24T21:56:00+03:00 **ЖЁСТКО: VLESS SPACE, ротация локаций.** Ссылку подписки не менять. Каждый день в 03:05 MSK Pi5, Pi3 и офисный Keenetic переключают рабочий узел из подписки. Если SOCKS упал или узел пропал — сразу другая живая локация. Скрипт `~/bin/vless-space-rotate`, лог `~/.local/share/vless-space/rotate.log`. Канон: `Проекты/vless-space-vpn/`.
