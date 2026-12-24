@@ -31,6 +31,1266 @@ bash Документы/.cursor/scripts/agent-change-backup.sh --agent cursor --
 
 ## Записи (новые сверху)
 
+### 2026-12-24 21:56 — ротация локаций VLESS SPACE 03:05
+
+- **Агент:** cursor
+- **Проект:** vless-space-vpn
+- **Файлы:** \`Проекты/vless-space-vpn/scripts/vless-space-rotate.py\`, \`Проекты/vless-space-vpn/scripts/install-vless-space-rotate.sh\`, \`Проекты/vless-space-vpn/scripts/pi3-vpn-watchdog.sh\`, \`Проекты/vless-space-vpn/scripts/pi5-vpn-watchdog.sh\`, \`Проекты/vless-space-vpn/README.md\`, \`Проекты/vless-space-vpn/CHANGELOG.md\`, \`Проекты/vless-space-vpn/notes/INSTANCE.md\`
+- **Снимок:** `.cursor/backups/20261224T215621/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261224T215621`
+
+
+### 2026-12-23 18:35 — бронь IP табло 10.0.20.80
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261223T183559/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T183559`
+
+
+### 2026-12-23 18:05 — календарь табло только с Pi 3
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/scripts/calendar-remind.py\`, \`Проекты/Arduino/firmware/car_marquee/scripts/install-calendar-remind.sh\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261223T180533/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T180533`
+
+
+### 2026-12-23 17:43 — car_marquee V1.32 verified on panel
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261223T174313/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T174313`
+
+
+### 2026-12-23 17:38 — car_marquee V1.32: календарь через раз после даты
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/firmware/car_marquee/platformio.ini\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261223T173824/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T173824`
+
+
+### 2026-12-23 16:57 — Разбор панелей и настроек Фантан, без записи
+
+- **Агент:** cursor
+- **Проект:** deye-openapi
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/FANTAN_PV_SETTINGS_2026-12-23.md\`, \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/DEYE_CLOUD_FANTAN.md\`, \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/README.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261223T165742/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T165742`
+
+
+### 2026-12-23 16:14 — Зафиксирована вторая станция Deye Фантан 63183863
+
+- **Агент:** cursor
+- **Проект:** deye-openapi
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/DEYE_CLOUD_FANTAN.md\`, \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/README.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261223T161415/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T161415`
+
+
+### 2026-12-23 11:52 — Клиент Deye OpenAPI и снимок официальных примеров
+
+- **Агент:** cursor
+- **Проект:** deye-openapi
+- **Файлы:** \`Проекты/deye-openapi/app/deye_openapi.py\`, \`Проекты/deye-openapi/README.md\`, \`Проекты/deye-openapi/CHANGELOG.md\`, \`Проекты/deye-openapi/SOURCE.md\`, \`Проекты/deye-openapi/Dockerfile\`, \`Проекты/deye-openapi/docker-compose.yml\`, \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/README.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261223T115207/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T115207`
+
+
+### 2026-12-23 11:42 — Снимок текущих настроек АКБ Deye 62828303, без записи
+
+- **Агент:** cursor
+- **Проект:** ai_assistant
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/BATT_SETTINGS_2026-12-23.md\`, \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/README.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261223T114245/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T114245`
+
+
+### 2026-12-23 11:26 — Почему Deye OpenAPI не читает настройки
+
+- **Агент:** cursor
+- **Проект:** ai_assistant
+- **Файлы:** \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261223T112633/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261223T112633`
+
+
+### 2026-12-22 19:04 — car_marquee V1.31: календарь каждые 10 минут
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/firmware/car_marquee/platformio.ini\`, \`Проекты/Arduino/firmware/car_marquee/scripts/install-calendar-remind.sh\`, \`Проекты/Arduino/firmware/car_marquee/scripts/calendar-remind.py\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T190445/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T190445`
+
+
+### 2026-12-22 18:54 — календарь на табло только в день события
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/scripts/calendar-remind.py\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T185402/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T185402`
+
+
+### 2026-12-22 18:51 — car_marquee V1.30: время главное, календарь после даты
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/firmware/car_marquee/platformio.ini\`, \`Проекты/Arduino/firmware/car_marquee/scripts/calendar-remind.py\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T185113/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T185113`
+
+
+### 2026-12-22 18:46 — календарь на табло: праздники РФ и 14 дней
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/scripts/calendar-remind.py\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T184618/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T184618`
+
+
+### 2026-12-22 18:22 — car_marquee V1.29: календарь каждый час
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/firmware/car_marquee/platformio.ini\`, \`Проекты/Arduino/firmware/car_marquee/scripts/calendar-remind.py\`, \`Проекты/Arduino/firmware/car_marquee/scripts/install-calendar-remind.sh\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T182245/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T182245`
+
+
+### 2026-12-22 18:19 — car_marquee V1.28: IP целиком на табло
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/firmware/car_marquee/platformio.ini\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T181950/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T181950`
+
+
+### 2026-12-22 18:17 — chat/handoff после car_marquee V1.27
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T181722/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T181722`
+
+
+### 2026-12-22 18:16 — car_marquee V1.27: табло при Wi-Fi, IP до NTP
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/firmware/car_marquee/platformio.ini\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T181638/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T181638`
+
+
+### 2026-12-22 17:52 — car_marquee flash.sh: на Pi3 заливка 115200
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/scripts/flash.sh\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T175224/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T175224`
+
+
+### 2026-12-22 17:38 — car_marquee V1.26: STA на сильную GARAGE/AiNET
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/firmware/car_marquee/platformio.ini\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T173843/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T173843`
+
+
+### 2026-12-22 15:35 — перед сменой суммарного заряда 80→100 A
+
+- **Агент:** cursor
+- **Проект:** Must_PV18-4024_PRO_II
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/applied-settings/working_profile.registers.json\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/applied-settings/WORKING_PROFILE.md\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/applied-settings/README.md\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/CHANGELOG.md\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/scripts/must-verify-profile.py\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T153525/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T153525`
+
+
+### 2026-12-22 15:30 — перед правками журнала после заливки Must PV18
+
+- **Агент:** cursor
+- **Проект:** Must_PV18-4024_PRO_II
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/CHANGELOG.md\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/applied-settings/WORKING_PROFILE.md\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/applied-settings/README.md\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/factory-settings/README.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T153034/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T153034`
+
+
+### 2026-12-22 15:17 — car_marquee V1.25: цифры даты 4x7
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T151716/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T151716`
+
+
+### 2026-12-22 15:15 — car_marquee V1.24: климат ниже на 1 пиксель
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T151502/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T151502`
+
+
+### 2026-12-22 15:12 — car_marquee V1.23: цифры климата 3x5
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T151225/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T151225`
+
+
+### 2026-12-22 15:08 — car_marquee V1.22: влажность у края, нолик градуса сверху
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T150822/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T150822`
+
+
+### 2026-12-22 14:59 — car_marquee V1.21: влажность на табло без знака процента
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T145920/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T145920`
+
+
+### 2026-12-22 14:56 — car_marquee V1.20: DHT11 десятая больше не отбрасывается
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T145643/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T145643`
+
+
+### 2026-12-22 14:51 — перед диагностикой и повтором опроса DHT11
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T145106/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T145106`
+
+
+### 2026-12-22 14:43 — car_marquee V1.19: веб-ползунки времени экранов
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T144331/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T144331`
+
+
+### 2026-12-22 14:41 — перед веб-настройкой времени смены экранов
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T144119/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T144119`
+
+
+### 2026-12-22 14:40 — car_marquee V1.18: компактная дата и день недели
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T144002/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T144002`
+
+
+### 2026-12-22 14:38 — перед компактной датой и днём недели
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T143843/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T143843`
+
+
+### 2026-12-22 14:38 — car_marquee V1.17: зазор 2 px у мигающих точек времени
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T143809/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T143809`
+
+
+### 2026-12-22 14:37 — перед зазором 2 px у мигающих точек времени
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T143706/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T143706`
+
+
+### 2026-12-22 14:36 — car_marquee V1.16: влажность на экране времени
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T143601/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T143601`
+
+
+### 2026-12-22 14:32 — перед влажностью на экране времени
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T143235/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T143235`
+
+
+### 2026-12-22 14:31 — car_marquee V1.15: зазор 1 px между знаками времени
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T143131/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T143131`
+
+
+### 2026-12-22 14:30 — перед интервалом 1 px между цифрами времени
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T143014/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T143014`
+
+
+### 2026-12-22 14:25 — car_marquee V1.14: NTP pool, пояс MSK, телефон не сбивает STA
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T142526/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T142526`
+
+
+### 2026-12-22 14:21 — перед фиксом NTP и пояса MSK
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T142107/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T142107`
+
+
+### 2026-12-22 14:19 — car_marquee V1.13: C температуры +2 px вправо
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T141932/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T141932`
+
+
+### 2026-12-22 14:17 — перед сдвигом знака C у температуры на 2 пикселя
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T141707/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T141707`
+
+
+### 2026-12-22 14:15 — car_marquee V1.12: STA AiNET/GARAGE, NTP, DHT 10с, IP бегущей 2 раза
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261222T141557/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T141557`
+
+
+### 2026-12-22 14:10 — car_marquee V1.12 STA NTP IP scroll
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T141052/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T141052`
+
+
+### 2026-12-22 14:09 — car_marquee V1.11 HHMM blink left temp
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T140932/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T140932`
+
+
+### 2026-12-22 14:04 — car_marquee V1.11 HH:MM blink left temp
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T140443/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T140443`
+
+
+### 2026-12-22 14:04 — car_marquee V1.10 time 15s
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T140411/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T140411`
+
+
+### 2026-12-22 14:00 — car_marquee V1.10 time hold longer
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T140007/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T140007`
+
+
+### 2026-12-22 13:54 — DHT11 GPIO2 stuck low diagnosis
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`Платы и модули/DHT11/PINOUT.md\`
+- **Снимок:** `.cursor/backups/20261222T135421/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T135421`
+
+
+### 2026-12-22 13:52 — car_marquee V1.9 DHT retry debug
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T135247/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T135247`
+
+
+### 2026-12-22 13:38 — car_marquee V1.8 DHT11 GPIO2
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`Проекты/Arduino/boards/esp32-c3-mini/README.md\`, \`Платы и модули/DHT11/README.md\`, \`Платы и модули/DHT11/PINOUT.md\`, \`Платы и модули/DHT11/TECH_SUMMARY.md\`, \`.cursor/rules/module-docs-priority.mdc\`
+- **Снимок:** `.cursor/backups/20261222T133802/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T133802`
+
+
+### 2026-12-22 13:35 — car_marquee V1.8 before DHT11
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`.cursor/rules/module-docs-priority.mdc\`
+- **Снимок:** `.cursor/backups/20261222T133555/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T133555`
+
+
+### 2026-12-22 13:23 — car_marquee V1.7 static time date swap
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T132306/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T132306`
+
+
+### 2026-12-22 13:12 — car_marquee V1.6 date DD:MM:YY
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T131232/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T131232`
+
+
+### 2026-12-22 13:00 — car_marquee V1.5 time date cycle
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T130059/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T130059`
+
+
+### 2026-12-22 12:56 — car_marquee V1.4 web brightness
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T125650/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T125650`
+
+
+### 2026-12-22 12:55 — car_marquee V1.3 web checkboxes time date phone sync
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T125538/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T125538`
+
+
+### 2026-12-22 12:01 — car_marquee V1.2 CLOCK/LATCH 5V через shifter
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee/car_marquee.ino\`, \`Проекты/Arduino/firmware/car_marquee/README.md\`, \`Проекты/Arduino/CHANGELOG.md\`, \`Платы и модули/CAR_3-750S/README.md\`
+- **Снимок:** `.cursor/backups/20261222T120152/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T120152`
+
+
+### 2026-12-22 10:58 — car_marquee V1.1 web AP + 2 shifters
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee\`, \`Проекты/Arduino/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261222T105849/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T105849`
+
+
+### 2026-12-22 10:55 — car_marquee ESP32-C3 бегущая строка
+
+- **Агент:** cursor
+- **Проект:** Arduino
+- **Файлы:** \`Проекты/Arduino/firmware/car_marquee\`, \`Проекты/Arduino/CHANGELOG.md\`, \`Проекты/Arduino/firmware/README.md\`, \`Проекты/Arduino/boards/esp32-c3-mini/README.md\`, \`Платы и модули/CAR_3-750S/README.md\`
+- **Снимок:** `.cursor/backups/20261222T105507/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261222T105507`
+
+
+### 2026-12-21 17:52 — Pi3 Wi-Fi autoconnect off, profiles kept
+
+- **Агент:** cursor
+- **Проект:** ai_assistant
+- **Файлы:** \`AGENTS.d/pi3.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261221T175217/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261221T175217`
+
+
+### 2026-12-21 17:46 — Pi3 VPN space на NL 89.105.206.154 + watchdog
+
+- **Агент:** cursor
+- **Проект:** vless-space-vpn
+- **Файлы:** \`Проекты/vless-space-vpn/downloads/config.space.pi3.json\`, \`Проекты/vless-space-vpn/scripts/pi3-vpn-watchdog.sh\`, \`Проекты/vless-space-vpn/scripts/vpn-switch-pi3.sh\`, \`Проекты/vless-space-vpn/CHANGELOG.md\`, \`Проекты/vless-space-vpn/README.md\`, \`Проекты/vless-space-vpn/notes/INSTANCE.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`, \`AGENTS.d/pi5.md\`
+- **Снимок:** `.cursor/backups/20261221T174615/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261221T174615`
+
+
+### 2026-12-21 13:10 — Сводка сети Deye за неделю 2026-12-21
+
+- **Агент:** cursor
+- **Проект:** ai_assistant
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/GRID_WEEK_2026-12-21.md\`, \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/README.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261221T131004/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261221T131004`
+
+
+### 2026-12-21 12:57 — Deye OpenAPI: контекст chat/handoff после создания приложения
+
+- **Агент:** cursor
+- **Проект:** ai_assistant
+- **Файлы:** \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261221T125750/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261221T125750`
+
+
+### 2026-12-21 08:59 — камера электроцех удалена из HA Pi5 2026-12-21
+
+- **Агент:** cursor
+- **Проект:** Apple HomeKit accessory
+- **Файлы:** \`Проекты/Apple HomeKit accessory/home_assistant/config/.storage/lovelace.lovelace\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/.storage/core.config_entries\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/.storage/core.entity_registry\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/.storage/core.device_registry\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/configuration.yaml\`, \`Проекты/Apple HomeKit accessory/home_assistant/CHANGELOG.md\`, \`Платы и модули/Hikvision_DS-2CD2122FWD-IS/README.md\`, \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261221T085951/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261221T085951`
+
+
+### 2026-12-21 08:54 — перед удалением камеры электроцех из HA Pi5
+
+- **Агент:** cursor
+- **Проект:** Apple HomeKit accessory
+- **Файлы:** \`Проекты/Apple HomeKit accessory/home_assistant/config/.storage/lovelace.lovelace\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/.storage/core.config_entries\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/.storage/core.entity_registry\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/.storage/core.device_registry\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/packages/hikvision_elektrotsekh.yaml\`, \`Проекты/Apple HomeKit accessory/home_assistant/config/configuration.yaml\`, \`Проекты/Apple HomeKit accessory/home_assistant/CHANGELOG.md\`, \`Платы и модули/Hikvision_DS-2CD2122FWD-IS/README.md\`
+- **Снимок:** `.cursor/backups/20261221T085453/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261221T085453`
+
+
+### 2026-12-21 07:58 — NetBird Pi5 0.85.1→0.85.2, контекст chat/handoff 2026-12-21
+
+- **Агент:** cursor
+- **Проект:** ai_assistant
+- **Файлы:** \`.cursor/chat.md\`, \`.cursor/CHAT_HANDOFF.md\`
+- **Снимок:** `.cursor/backups/20261221T075801/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261221T075801`
+
+
+### 2026-12-18 16:15 — V1.16 bitbang IR
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`, \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`, \`Платы и модули/CAR_3-750S/firmware/AIC_ISP.md\`
+- **Снимок:** `.cursor/backups/20261218T161554/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T161554`
+
+
+### 2026-12-18 16:12 — V1.15 IR d init fix
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`
+- **Снимок:** `.cursor/backups/20261218T161215/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T161215`
+
+
+### 2026-12-18 16:12 — V1.15 IR capture blank
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`, \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`
+- **Снимок:** `.cursor/backups/20261218T161205/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T161205`
+
+
+### 2026-12-18 16:09 — V1.14 light ISR no scan pause
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`, \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`
+- **Снимок:** `.cursor/backups/20261218T160936/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T160936`
+
+
+### 2026-12-18 16:06 — V1.13 stb_remote mode2 decode
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`, \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`, \`Платы и модули/CAR_3-750S/notes/stb_remote.json\`
+- **Снимок:** `.cursor/backups/20261218T160637/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T160637`
+
+
+### 2026-12-18 15:51 — V1.12 IR pulse capture
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`, \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`
+- **Снимок:** `.cursor/backups/20261218T155145/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T155145`
+
+
+### 2026-12-18 15:46 — V1.11 Vol brightness
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`
+- **Снимок:** `.cursor/backups/20261218T154620/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T154620`
+
+
+### 2026-12-18 15:43 — V1.10 IR mid-lead fix
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`, \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`
+- **Снимок:** `.cursor/backups/20261218T154359/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T154359`
+
+
+### 2026-12-18 15:41 — V1.9 WDT + ISP notes
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware\`
+- **Снимок:** `.cursor/backups/20261218T154125/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T154125`
+
+
+### 2026-12-18 15:37 — V1.8 IR SM in timer
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`, \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`
+- **Снимок:** `.cursor/backups/20261218T153717/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T153717`
+
+
+### 2026-12-18 15:33 — V1.7 NEC sample decode
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock\`
+- **Снимок:** `.cursor/backups/20261218T153341/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T153341`
+
+
+### 2026-12-18 15:30 — V1.6 NEC LSB-first + menu IR
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock\`, \`Платы и модули/CAR_3-750S/notes/demo_пульт_chatgpt.png\`
+- **Снимок:** `.cursor/backups/20261218T153029/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T153029`
+
+
+### 2026-12-18 15:27 — V1.5 IR + colon 2Hz
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock\`
+- **Снимок:** `.cursor/backups/20261218T152719/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T152719`
+
+
+### 2026-12-18 15:24 — V1.4 less flicker + colon blink
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock\`
+- **Снимок:** `.cursor/backups/20261218T152456/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T152456`
+
+
+### 2026-12-18 15:22 — colon blink 1Hz via ss
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`, \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`
+- **Снимок:** `.cursor/backups/20261218T152244/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T152244`
+
+
+### 2026-12-18 15:20 — fix sbit CLOCK/LATCH 0xA3/0xA4
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock/main.c\`, \`Платы и модули/CAR_3-750S/firmware/clock/car_clock.hex\`
+- **Снимок:** `.cursor/backups/20261218T152046/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T152046`
+
+
+### 2026-12-18 13:57 — clock V1.3 по рабочему коду пользователя
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware/clock\`
+- **Снимок:** `.cursor/backups/20261218T135736/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T135736`
+
+
+### 2026-12-18 13:53 — Прошивка часов car_clock.hex + stcgal + flash script
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S/firmware\`, \`Платы и модули/CAR_3-750S/README.md\`
+- **Снимок:** `.cursor/backups/20261218T135329/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T135329`
+
+
+### 2026-12-18 13:46 — Изучены downloads, папка LED_панель→CAR_3-750S, заполнены TECH/PINOUT/README
+
+- **Агент:** cursor
+- **Проект:** CAR_3-750S
+- **Файлы:** \`Платы и модули/CAR_3-750S\`, \`.cursor/rules/module-docs-priority.mdc\`
+- **Снимок:** `.cursor/backups/20261218T134625/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T134625`
+
+
+### 2026-12-18 13:42 — Каркас папки модуля LED_панель
+
+- **Агент:** cursor
+- **Проект:** LED_панель
+- **Файлы:** \`Платы и модули/LED_панель\`, \`.cursor/rules/module-docs-priority.mdc\`
+- **Снимок:** `.cursor/backups/20261218T134212/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261218T134212`
+
+
+### 2026-12-15 15:08 — факт 03=GPB заряд с сети
+
+- **Агент:** cursor
+- **Проект:** solar-inverters
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/notes/НАСТРОЙКИ_АКБ_4S_230Ah.md\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/scripts/generate_settings_pdf.py\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/generated/НАСТРОЙКИ_SILAsolution_2500MH-12_АКБ_4S_230Ah.pdf\`
+- **Снимок:** `.cursor/backups/20261215T150805/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261215T150805`
+
+
+### 2026-12-14 15:49 — заливка рабочего профиля + сеть 50A
+
+- **Агент:** cursor
+- **Проект:** Must_PV18-4024_PRO_II
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/CHANGELOG.md\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/applied-settings/inverter_working.json\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/applied-settings/inverter_working.txt\`, \`Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/applied-settings/WORKING_PROFILE.md\`
+- **Снимок:** `.cursor/backups/20261214T154918/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T154918`
+
+
+### 2026-12-14 14:42 — SSR BOM + PDF manual
+
+- **Агент:** cursor
+- **Проект:** PB_MCU01_H503A
+- **Файлы:** \`Платы и модули/PB_MCU01_H503A/firmware/ch4200_heat_charge/notes/BOM.md\`, \`Платы и модули/PB_MCU01_H503A/firmware/ch4200_heat_charge/generated/CH4200_heat_charge_описание_2026-12-14.pdf\`, \`Платы и модули/PB_MCU01_H503A/firmware/ch4200_heat_charge/PINOUT.md\`, \`Платы и модули/PB_MCU01_H503A/firmware/ch4200_heat_charge/README.md\`, \`Платы и модули/PB_MCU01_H503A/firmware/ch4200_heat_charge/scripts/generate_manual_pdf.py\`
+- **Снимок:** `.cursor/backups/20261214T144219/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T144219`
+
+
+### 2026-12-14 14:39 — ch4200_heat_charge v0.1.0
+
+- **Агент:** cursor
+- **Проект:** PB_MCU01_H503A
+- **Файлы:** \`Платы и модули/PB_MCU01_H503A/firmware/ch4200_heat_charge\`, \`Платы и модули/PB_MCU01_H503A/PINOUT.md\`
+- **Снимок:** `.cursor/backups/20261214T143936/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T143936`
+
+
+### 2026-12-14 13:17 — privacy 152-ФЗ локализация
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/privacy/index.html\`, \`Проекты/krimsvet/notes/KRIMSVET_аудит_просили_сделано_2026-12-14.pdf\`
+- **Снимок:** `.cursor/backups/20261214T131744/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T131744`
+
+
+### 2026-12-14 13:11 — PDF аудит просили/сделано
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/scripts/generate_audit_done_table_pdf.py\`, \`Проекты/krimsvet/notes/KRIMSVET_аудит_просили_сделано.pdf\`, \`Проекты/krimsvet/notes/KRIMSVET_аудит_просили_сделано_2026-12-14.pdf\`
+- **Снимок:** `.cursor/backups/20261214T131106/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T131106`
+
+
+### 2026-12-14 13:09 — реквизиты ЭЛЬТАВР
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/notes/REQUISITES.md\`, \`Проекты/krimsvet/site/kontakty/index.html\`, \`Проекты/krimsvet/site/privacy/index.html\`, \`Проекты/krimsvet/notes/YANDEX_SETUP.md\`
+- **Снимок:** `.cursor/backups/20261214T130949/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T130949`
+
+
+### 2026-12-14 13:08 — калькулятор: назад и смена раннего выбора
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/app.js\`, \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/credentials/README.md\`
+- **Снимок:** `.cursor/backups/20261214T130851/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T130851`
+
+
+### 2026-12-14 12:41 — README Drive PDF link
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/README.md\`
+- **Снимок:** `.cursor/backups/20261214T124129/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T124129`
+
+
+### 2026-12-14 12:41 — PDF аудита на Drive
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/scripts/generate_audit_done_table_pdf.py\`, \`Проекты/krimsvet/notes/KRIMSVET_аудит_просили_сделано_2026-12-14.pdf\`, \`Проекты/krimsvet/notes/KRIMSVET_аудит_просили_сделано.pdf\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261214T124121/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T124121`
+
+
+### 2026-12-14 12:37 — цели Метрики + docs
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/notes/YANDEX_SETUP.md\`, \`Проекты/krimsvet/scripts/generate_audit_done_table_pdf.py\`, \`Проекты/krimsvet/notes/KRIMSVET_аудит_просили_сделано_2026-12-14.pdf\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261214T123719/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T123719`
+
+
+### 2026-12-14 12:02 — address Akyar 33
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/kontakty/index.html\`, \`Проекты/krimsvet/site/llms.txt\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261214T120235/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T120235`
+
+
+### 2026-12-14 11:58 — kontakty address yandex map
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/kontakty/index.html\`, \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/llms.txt\`, \`Проекты/krimsvet/site/sitemap.xml\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/notes/AI_OPTIMIZATION.md\`
+- **Снимок:** `.cursor/backups/20261214T115826/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T115826`
+
+
+### 2026-12-14 11:00 — факт 18=11.6 / 19=11.2 на листе настроек
+
+- **Агент:** cursor
+- **Проект:** solar-inverters
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/notes/НАСТРОЙКИ_АКБ_4S_230Ah.md\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/scripts/generate_settings_pdf.py\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/generated/НАСТРОЙКИ_SILAsolution_2500MH-12_АКБ_4S_230Ah.pdf\`
+- **Снимок:** `.cursor/backups/20261214T110022/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261214T110022`
+
+
+### 2026-12-11 14:10 — PDF настроек 2500MH-12 под АКБ 4S
+
+- **Агент:** cursor
+- **Проект:** solar-inverters
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/generated/НАСТРОЙКИ_SILAsolution_2500MH-12_АКБ_4S_230Ah.pdf\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/scripts/generate_settings_pdf.py\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/notes/НАСТРОЙКИ_АКБ_4S_230Ah.md\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/README.md\`
+- **Снимок:** `.cursor/backups/20261211T141012/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261211T141012`
+
+
+### 2026-12-11 14:04 — только RU v5.2 мануал
+
+- **Агент:** cursor
+- **Проект:** solar-inverters
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12\`
+- **Снимок:** `.cursor/backups/20261211T140458/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261211T140458`
+
+
+### 2026-12-11 14:03 — RU мануал v5.2 + исправление карты меню 17/20/21
+
+- **Агент:** cursor
+- **Проект:** solar-inverters
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12\`
+- **Снимок:** `.cursor/backups/20261211T140328/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261211T140328`
+
+
+### 2026-12-11 13:40 — LCD профиль 2500MH-12 под АКБ 4S
+
+- **Агент:** cursor
+- **Проект:** solar-inverters
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/notes/НАСТРОЙКИ_АКБ_4S_230Ah.md\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/README.md\`, \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/TECH_SUMMARY.md\`
+- **Снимок:** `.cursor/backups/20261211T134008/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261211T134008`
+
+
+### 2026-12-11 13:38 — папка SILAsolution_2500MH-12
+
+- **Агент:** cursor
+- **Проект:** solar-inverters
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12\`, \`Платы и модули/Солнечные_инверторы/README.md\`, \`.cursor/rules/module-docs-priority.mdc\`
+- **Снимок:** `.cursor/backups/20261211T133806/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261211T133806`
+
+
+### 2026-12-10 18:27 — PDF что нужно для остального
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/notes/KRIMSVET_что_нужно_для_остального_2026-12-10.pdf\`, \`Проекты/krimsvet/scripts/generate_audit_needs_pdf.py\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/README.md\`
+- **Снимок:** `.cursor/backups/20261210T182740/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T182740`
+
+
+### 2026-12-10 18:21 — таблица аудит просили/сделано
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/notes/KRIMSVET_аудит_просили_сделано_2026-12-10.pdf\`, \`Проекты/krimsvet/scripts/generate_audit_done_table_pdf.py\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/README.md\`
+- **Снимок:** `.cursor/backups/20261210T182118/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T182118`
+
+
+### 2026-12-10 18:13 — ChatGPT PDF + сравнение на Drive
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/notes/KRIMSVET_control_ChatGPT_2026-12-10.pdf\`, \`Проекты/krimsvet/notes/KRIMSVET_сравнение_ChatGPT_vs_Джарвис_2026-12-10.pdf\`, \`Проекты/krimsvet/scripts/generate_audit_compare_pdf.py\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/README.md\`
+- **Снимок:** `.cursor/backups/20261210T181332/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T181332`
+
+
+### 2026-12-10 18:04 — PDF сверка аудита 30.11 с сайтом
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/notes/KRIMSVET_audit_gap_2026-12-10.pdf\`, \`Проекты/krimsvet/scripts/generate_audit_gap_pdf.py\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/README.md\`
+- **Снимок:** `.cursor/backups/20261210T180425/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T180425`
+
+
+### 2026-12-10 16:38 — hours to topbar
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/hours-status.js\`, \`Проекты/krimsvet/site/index.html\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261210T163826/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T163826`
+
+
+### 2026-12-10 16:36 — FAQ center fix margin auto
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/index.html\`, \`Проекты/krimsvet/site/cena/index.html\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261210T163610/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T163610`
+
+
+### 2026-12-10 16:23 — regru_aideny=off, AI bots 200
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/notes/AI_OPTIMIZATION.md\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261210T162317/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T162317`
+
+
+### 2026-12-10 15:56 — FAQ выровнен по центру в панели
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/index.html\`, \`Проекты/krimsvet/site/cena/index.html\`
+- **Снимок:** `.cursor/backups/20261210T155601/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T155601`
+
+
+### 2026-12-10 15:51 — п.7 аудита ИИ: FAQ llms robots schema
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/robots.txt\`, \`Проекты/krimsvet/site/llms.txt\`, \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/index.html\`, \`Проекты/krimsvet/site/cena/index.html\`, \`Проекты/krimsvet/notes/AI_OPTIMIZATION.md\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261210T155136/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T155136`
+
+
+### 2026-12-10 15:24 — убрана схема 3x3 — нет связи с ГВО
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/karta-otklyucheniy/index.html\`, \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/llms.txt\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/notes/crimea-energy/SOURCE.md\`
+- **Снимок:** `.cursor/backups/20261210T152430/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T152430`
+
+
+### 2026-12-10 15:23 — пояснения ГВО ГОЭ ГОМ на странице отключений
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/karta-otklyucheniy/index.html\`, \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/notes/crimea-energy/SOURCE.md\`
+- **Снимок:** `.cursor/backups/20261210T152304/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T152304`
+
+
+### 2026-12-10 15:19 — поиск адреса по ГВО на сайте
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/karta-otklyucheniy/index.html\`, \`Проекты/krimsvet/site/gvo-search.js\`, \`Проекты/krimsvet/scripts/parse_gvo_pdf.py\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261210T151923/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T151923`
+
+
+### 2026-12-10 15:03 — ГВО Крымэнерго изучен, страница уточнена
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/karta-otklyucheniy/index.html\`, \`Проекты/krimsvet/notes/crimea-energy/SOURCE.md\`
+- **Снимок:** `.cursor/backups/20261210T150343/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T150343`
+
+
+### 2026-12-10 14:56 — карта отключений Крыма
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/karta-otklyucheniy/index.html\`, \`Проекты/krimsvet/site/outage-map.js\`, \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/app.js\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261210T145602/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T145602`
+
+
+### 2026-12-10 14:42 — индикатор открыто/закрыто
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/hours-status.js\`, \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/index.html\`
+- **Снимок:** `.cursor/backups/20261210T144226/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T144226`
+
+
+### 2026-12-10 14:40 — режим пн-пт 9-17
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/index.html\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261210T144019/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T144019`
+
+
+### 2026-12-10 13:26 — полировка футер/dom/privacy 20261210b
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/site/index.html\`, \`Проекты/krimsvet/site/kvartira/index.html\`, \`Проекты/krimsvet/site/dom/index.html\`, \`Проекты/krimsvet/site/cena/index.html\`, \`Проекты/krimsvet/site/privacy/index.html\`, \`Проекты/krimsvet/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261210T132634/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T132634`
+
+
+### 2026-12-10 13:20 — этап 1: форма, 140к, privacy, Schema/404/fonts
+
+- **Агент:** cursor
+- **Проект:** krimsvet
+- **Файлы:** \`Проекты/krimsvet/README.md\`, \`Проекты/krimsvet/CHANGELOG.md\`, \`Проекты/krimsvet/site/index.html\`, \`Проекты/krimsvet/site/app.js\`, \`Проекты/krimsvet/site/styles.css\`, \`Проекты/krimsvet/site/privacy/index.html\`, \`Проекты/krimsvet/site/404.html\`, \`Проекты/krimsvet/site/fonts.css\`, \`Проекты/krimsvet/site/llms.txt\`, \`Проекты/krimsvet/site/.htaccess\`
+- **Снимок:** `.cursor/backups/20261210T132052/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261210T132052`
+
+
+### 2026-12-09 10:25 — master 0.1.1: не суммировать OCP, только факт. ток
+
+- **Агент:** cursor
+- **Проект:** ESP32-S3-RS485-CAN
+- **Файлы:** \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_common/src/bank_agg.cpp\`, \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_common/include/bank_agg.h\`, \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_master/src/main.cpp\`, \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_master/src/pylon_can.cpp\`, \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_master/platformio.ini\`, \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_master/README.md\`, \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_common/README.md\`
+- **Снимок:** `.cursor/backups/20261209T102501/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261209T102501`
+
+
+### 2026-12-08 15:52 — BLE name AKB-4S-235
+
+- **Агент:** cursor
+- **Проект:** JK_B2A8S20P
+- **Файлы:** \`Платы и модули/BMS/JK_B2A8S20P/notes/INSTANCE_C847805314B1.md\`, \`Платы и модули/BMS/JK_B2A8S20P/scripts/jk_ble_apply_4s_230.py\`, \`Платы и модули/BMS/JK_B2A8S20P/notes/ble_name_235_2026-12-08_1551.json\`
+- **Снимок:** `.cursor/backups/20261208T155257/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261208T155257`
+
+
+### 2026-12-08 15:31 — capacity 235Ah for MAC 14:B1
+
+- **Агент:** cursor
+- **Проект:** JK_B2A8S20P
+- **Файлы:** \`Платы и модули/BMS/JK_B2A8S20P/notes/INSTANCE_C847805314B1.md\`, \`Платы и модули/BMS/JK_B2A8S20P/scripts/jk_ble_apply_4s_230.py\`, \`Платы и модули/BMS/JK_B2A8S20P/notes/capacity_235_C847805314B1_2026-12-08_1529.json\`
+- **Снимок:** `.cursor/backups/20261208T153100/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261208T153100`
+
+
+### 2026-12-08 15:09 — apply 4S230 profile + BLE name to MAC 14:B1
+
+- **Агент:** cursor
+- **Проект:** JK_B2A8S20P
+- **Файлы:** \`Платы и модули/BMS/JK_B2A8S20P/scripts/jk_ble_apply_4s_230.py\`, \`Платы и модули/BMS/JK_B2A8S20P/notes/INSTANCE_C847805314B1.md\`, \`Платы и модули/BMS/JK_B2A8S20P/notes/apply_4s_230_C847805314B1_2026-12-08_1504.json\`, \`Платы и модули/BMS/JK_B2A8S20P/README.md\`
+- **Снимок:** `.cursor/backups/20261208T150936/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261208T150936`
+
+
+### 2026-12-08 13:47 — основные декодеры Hakadi+Xiho RU
+
+- **Агент:** cursor
+- **Проект:** LiFePO4_Cell_QR_Decoder
+- **Файлы:** \`Платы и модули/LiFePO4_Cell_QR_Decoder/scripts/decode_cell_qr.py\`, \`Платы и модули/LiFePO4_Cell_QR_Decoder/TECH_SUMMARY.md\`, \`Платы и модули/LiFePO4_Cell_QR_Decoder/source_url.txt\`, \`Платы и модули/LiFePO4_Cell_QR_Decoder/README.md\`
+- **Снимок:** `.cursor/backups/20261208T134753/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261208T134753`
+
+
+### 2026-12-08 10:43 — Установка Obscura 0.2.8 + MCP + правило вместо Chromium
+
+- **Агент:** cursor
+- **Проект:** obscura
+- **Файлы:** \`Проекты/obscura/README.md\`, \`Проекты/obscura/CHANGELOG.md\`, \`Проекты/obscura/notes/INSTALL_PI5.md\`, \`.cursor/rules/obscura-browser-instead-of-chromium.mdc\`
+- **Снимок:** `.cursor/backups/20261208T104352/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261208T104352`
+
+
+### 2026-12-07 15:09 — office NL 89.105.206.158
+
+- **Агент:** cursor
+- **Проект:** vless-space-vpn
+- **Файлы:** \`Проекты/vless-space-vpn/downloads/config.space.json\`, \`Проекты/vless-space-vpn/README.md\`, \`Проекты/vless-space-vpn/notes/INSTANCE.md\`, \`Проекты/vless-space-vpn/CHANGELOG.md\`, \`keenetic-routers.md\`, \`Проекты/vless-space-vpn/credentials/netherlands-office.uri\`
+- **Снимок:** `.cursor/backups/20261207T150900/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261207T150900`
+
+
+### 2026-12-07 11:30 — office DE 45.145.40.13
+
+- **Агент:** cursor
+- **Проект:** vless-space-vpn
+- **Файлы:** \`Проекты/vless-space-vpn/downloads/config.space.json\`, \`Проекты/vless-space-vpn/README.md\`, \`Проекты/vless-space-vpn/notes/INSTANCE.md\`, \`Проекты/vless-space-vpn/CHANGELOG.md\`, \`keenetic-routers.md\`, \`Проекты/vless-space-vpn/credentials/germany-office.uri\`
+- **Снимок:** `.cursor/backups/20261207T113024/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261207T113024`
+
+
+### 2026-12-07 11:14 — Памятка PDF АКБ Эльтавр 48V 235Ah + папка в Солнечные_инверторы
+
+- **Агент:** cursor
+- **Проект:** АКБ_ЭЛЬТАВР_48V_235Ah
+- **Файлы:** \`Платы и модули/Солнечные_инверторы/АКБ_ЭЛЬТАВР_48V_235Ah\`, \`Платы и модули/Солнечные_инверторы/README.md\`
+- **Снимок:** `.cursor/backups/20261207T111419/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261207T111419`
+
+
+### 2026-12-01 14:49 — CAN Deye: прямой 4-4/5-5 проверен
+
+- **Агент:** cursor
+- **Проект:** JK_PB1A16S10P
+- **Файлы:** \`Платы и модули/BMS/JK_PB1A16S10P/PINOUT.md\`, \`Платы и модули/BMS/JK_PB1A16S10P/notes/FIRMWARE_AND_PROTOCOLS.md\`, \`Платы и модули/BMS/JK_PB1A16S10P/notes/INSTANCE.md\`, \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/JK_PB1A16S10P_CAN.md\`, \`Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/README.md\`
+- **Снимок:** `.cursor/backups/20261201T144904/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261201T144904`
+
+
+### 2026-11-30 10:51 — slave v0.1.2 SSID+addr
+
+- **Агент:** cursor
+- **Проект:** ESP32-S3-RS485-CAN
+- **Файлы:** \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_slave\`
+- **Снимок:** `.cursor/backups/20261130T105137/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261130T105137`
+
+
+### 2026-11-30 10:49 — slave v0.1.1 addr в вебе
+
+- **Агент:** cursor
+- **Проект:** ESP32-S3-RS485-CAN
+- **Файлы:** \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_slave\`
+- **Снимок:** `.cursor/backups/20261130T104914/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261130T104914`
+
+
+### 2026-11-30 10:42 — jk_bank master/slave v0.1.0
+
+- **Агент:** cursor
+- **Проект:** ESP32-S3-RS485-CAN
+- **Файлы:** \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_common\`, \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_master\`, \`Платы и модули/ESP32-S3-RS485-CAN/firmware/jk_bank_slave\`, \`Платы и модули/ESP32-S3-RS485-CAN/README.md\`, \`Платы и модули/ESP32-S3-RS485-CAN/TECH_SUMMARY.md\`, \`Платы и модули/ESP32-S3-RS485-CAN/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261130T104239/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261130T104239`
+
+
+### 2026-11-23 21:43 — Фикс распознавания кодов Curtis
+
+- **Агент:** cursor
+- **Проект:** telegram_bot
+- **Файлы:** \`Проекты/telegram_bot/bot.py\`, \`Проекты/telegram_bot/CHANGELOG.md\`
+- **Снимок:** `.cursor/backups/20261123T214308/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261123T214308`
+
+
+### 2026-11-23 21:40 — Напоминание чтения LED Curtis
+
+- **Агент:** cursor
+- **Проект:** telegram_bot
+- **Файлы:** \`Проекты/telegram_bot/bot.py\`, \`Проекты/telegram_bot/CHANGELOG.md\`, \`Проекты/telegram_bot/knowledge/service/curtis_fault_codes.json\`
+- **Снимок:** `.cursor/backups/20261123T214029/`
+- **Откат:** `bash Документы/.cursor/scripts/agent-change-revert.sh 20261123T214029`
+
+
 ### 2026-11-23 21:36 — Меню Ошибки Curtis LED
 
 - **Агент:** cursor

@@ -1,0 +1,10 @@
+[Unit]
+Description=VLESS SPACE: смена локации каждый день в 03:05
+
+[Timer]
+OnCalendar=*-*-* 03:05:00
+Persistent=true
+RandomizedDelaySec=0
+
+[Install]
+WantedBy=timers.target

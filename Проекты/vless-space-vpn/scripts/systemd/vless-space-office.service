@@ -1,0 +1,6 @@
+[Unit]
+Description=VLESS SPACE: проверка и смена локации офисного Keenetic
+
+[Service]
+Type=oneshot
+ExecStart=/home/pi/bin/vless-space-rotate office-ensure

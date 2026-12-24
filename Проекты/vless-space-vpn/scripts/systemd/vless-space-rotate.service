@@ -1,0 +1,6 @@
+[Unit]
+Description=VLESS SPACE: ночная смена локации
+
+[Service]
+Type=oneshot
+ExecStart=/home/pi/bin/vless-space-rotate nightly

@@ -1,3 +1,157 @@
+### Текущий фокус (обновлено 2026-12-24 21:56)
+- VLESS SPACE: подписка одна, в 03:05 MSK меняется локация на Pi5, Pi3 и офисе. Проверка: `vless-space-rotate status`; `vpn-switch status`; офис `vpn-switch-office.sh status`. Лог `~/.local/share/vless-space/rotate.log`.
+
+### Текущий фокус (обновлено 2026-12-23 18:41)
+- Табло: бронь DHCP `10.0.20.80` для MAC `8C:BF:EA:52:D5:B8` на Time Capsule. Сейчас панель не отвечает, USB нет.
+
+### Текущий фокус (обновлено 2026-12-23 18:06)
+- Календарь на табло обновляет Pi 3 каждые 10 минут, Pi 5 не участвует. Таймер на Pi 3 `car-marquee-calendar.timer`, лог `~/logs/car-marquee-calendar.log`. Панель `http://10.0.20.80`.
+
+### Текущий фокус (обновлено 2026-12-23 17:42)
+- car_marquee V1.32: календарь через раз после даты, не каждые 10 минут. Панель `http://10.0.20.80`. Serial `MARQUEE V1.32`. Таймер `car-marquee-calendar.timer` только обновляет строку.
+
+### Текущий фокус (обновлено 2026-12-22 18:24)
+- car_marquee V1.29: календарь каждый час бегущей строкой. Таймер `car-marquee-calendar.timer`. Панель `http://10.0.20.80`, `GET /remind?t=…`. Лог `~/logs/car-marquee-calendar.log`.
+
+### Текущий фокус (обновлено 2026-12-22 15:37)
+- Must PV18-4024 PRO II: сумма заряда **100 A** (10109), сеть **50 A**, PV **50 A**. Verify **20/20 OK**. АКБ **24 В 235 А·ч**, live 26,6 В, OffGrid. Проверка: `bash "Платы и модули/Солнечные_инверторы/Must_PV18-4024_PRO_II/scripts/must-verify-profile.sh"`.
+
+### Текущий фокус (обновлено 2026-12-22 15:17)
+- car_marquee V1.25: цифры даты 4×7. Страница `http://10.0.20.15`. Serial `MARQUEE V1.25`.
+
+### Текущий фокус (обновлено 2026-12-22 15:15)
+- car_marquee V1.24: климат опущен на 1 пиксель. Страница `http://10.0.20.15`. Serial `MARQUEE V1.24`.
+
+### Текущий фокус (обновлено 2026-12-22 15:12)
+- car_marquee V1.23: цифры температуры и влажности 3×5. Страница `http://10.0.20.15`. Serial `MARQUEE V1.23`.
+
+### Текущий фокус (обновлено 2026-12-22 15:08)
+- car_marquee V1.22: влажность у правого края, после температуры маленький нолик сверху. Страница `http://10.0.20.15`. Serial `MARQUEE V1.22`.
+
+### Текущий фокус (обновлено 2026-12-22 14:59)
+- car_marquee V1.21: на табло влажность без `%`. Страница `http://10.0.20.15`. Serial `MARQUEE V1.21`. DHT читается.
+
+### Текущий фокус (обновлено 2026-12-22 14:56)
+- car_marquee V1.20: DHT11 читается. Страница `http://10.0.20.15` — `Сейчас: 18 C, 28 %`. Serial `MARQUEE V1.20`. Кадр с ненулевой десятой больше не отбрасывается.
+
+### Текущий фокус (обновлено 2026-12-22 14:43)
+- car_marquee V1.19: веб задаёт секунды экранов. Страница `http://10.0.20.15` — ползунки «Текст/Время/Дата/Влажность, с». Serial `MARQUEE V1.19`.
+
+### Текущий фокус (обновлено 2026-12-22 13:01)
+- car_marquee V1.5 прошит: время+дата — 2 прогона, 5 с время, 2 с дата. AP `CAR-MARQUEE`. Serial: `MARQUEE V1.5`.
+
+### Текущий фокус (обновлено 2026-12-22 12:57)
+- car_marquee V1.4 прошит: яркость 1…10 на веб. AP `CAR-MARQUEE` → `http://192.168.4.1`. Serial: `MARQUEE V1.4`.
+
+### Текущий фокус (обновлено 2026-12-22 12:56)
+- car_marquee V1.3 прошит: галочки текст/время/дата, часы с телефона. AP `CAR-MARQUEE` → `http://192.168.4.1`. Serial: `MARQUEE V1.3`.
+
+### Текущий фокус (обновлено 2026-12-22 12:02)
+- car_marquee V1.2 на C3: все LED горели из‑за CLK/LAT 3,3 В. Перекинуть CLOCK/LATCH через shifter. Проверка: старт 4 с гашение; Serial `Z`; AP `CAR-MARQUEE`.
+
+### Текущий фокус (обновлено 2026-12-22 11:58)
+- car_marquee V1.1 **прошит** на ESP32-C3 (`/dev/ttyACM0`, MAC `8C:BF:EA:52:D5:B8`). AP `CAR-MARQUEE` → `http://192.168.4.1`. Serial 115200 отвечает. STC держать в RESET.
+- Проверка: `ls /dev/ttyACM0`; в эфире SSID `CAR-MARQUEE`.
+
+### Текущий фокус (обновлено 2026-12-22 10:59)
+- car_marquee V1.1: веб с телефона, 2 shifter. Заливка после USB C3: `bash …/firmware/car_marquee/scripts/flash.sh`.
+
+### Текущий фокус (обновлено 2026-12-21 17:52)
+- Pi3 Wi‑Fi: автоподключение выключено, сети и пароли сохранены, радио включено. Проверка: `ssh pi3 'nmcli -g connection.autoconnect connection show GARAGE-wlan0'` → `no`; `nmcli device` wlan0 disconnected; eth0 connected.
+
+### Текущий фокус (обновлено 2026-12-21 17:46)
+- VPN Pi3: `space` → NL `89.105.206.154`. Проверка: `ssh pi3 '~/bin/vpn-switch status'`; SOCKS 10808/10809 ≠ WAN `188.191.22.18`. Watchdog `pi3-vpn-watchdog.timer` OK, xray без рестартов.
+
+### Текущий фокус (обновлено 2026-12-23 16:57)
+- Deye «Фантан» `63183863`: панели и уставки сняты только чтением, запись не делалась. Оба MPPT живые. Днём MPPT уходит в холостой ход ~310 В при живой нагрузке. Уставки `2607261164` отличаются: 235 А·ч, Absorption 57,6 В. Шина до 58,3 В. Parallel выкл. Заметка `Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/FANTAN_PV_SETTINGS_2026-12-23.md`.
+
+### Текущий фокус (обновлено 2026-12-23 16:13)
+- Deye: вторая станция `63183863` «Фантан», Фонтаны 2. Инверторы `2607251904`, `2607261164`, `2607251560` online, сеть ~223 В, SOC 100 %. Старая `62828303` без изменений. Заметка `notes/DEYE_CLOUD_FANTAN.md`.
+
+### Текущий фокус (обновлено 2026-12-23 11:52)
+- Deye OpenAPI клиент: `Проекты/deye-openapi/`. Проверка: `python3 Проекты/deye-openapi/app/deye_openapi.py status` и `battery`. Запись регистра только с `--yes`.
+
+### Текущий фокус (обновлено 2026-12-23 11:42)
+- Deye АКБ `62828303`: уставки одинаковые на трёх инверторах. 1175 А·ч, Absorb 58,0 В, Float 57,0 В, 100/140 А, 46/53/49 В, сеть 15 А. Сейчас ~52,6 В, SOC 83 %, разряд. Файл `notes/BATT_SETTINGS_2026-12-23.md`. Запись не делалась.
+
+### Текущий фокус (обновлено 2026-12-23 11:26)
+- Deye OpenAPI `/config/*` на станции `62828303` настройки не отдаёт: OG03 `0_5434_1`. Сырой регистр через `customControl` читается. Веб Device Control раньше читал мастера `2607253382`.
+
+### Текущий фокус (обновлено 2026-12-21 13:10)
+- Deye сеть за неделю: `notes/GRID_WEEK_2026-12-21.md`. На 13:09 сети нет с 11:10, три фазы ~0–3 В, АКБ 77 %.
+
+### Текущий фокус (обновлено 2026-12-21 12:57)
+- Deye OpenAPI: приложение создано, AppId `202612218639038`, ключи `~/.config/deyecloud-openapi.env`. Проверка: token + `station/list` → plant `62828303`, устройства online.
+
+### Текущий фокус (обновлено 2026-12-21 08:59)
+- Камера электроцех снята с HA Pi5 (карточка, Hikvision, HomeKit, push). Физическая камера не трогалась. Проверка: главная `http://10.1.30.126:8123/` без «Камера электроцех».
+
+### Текущий фокус (обновлено 2026-12-21 07:59)
+- NetBird: Pi5 и Pi3 на **0.85.2**, Connected, P2P. Проверка: `netbird status`; `ping -c 2 100.102.186.61`; `ssh pi3 'netbird status'`.
+
+### Стабильное состояние (2026-12-21)
+- Pi5 `raspberrypi.netbird.cloud` `100.102.159.200`, Pi3 `pi.netbird.cloud` `100.102.186.61`. Кандидат apt: 0.85.2.
+
+### Быстрые проверки
+- `netbird version; netbird status`
+- `ping -c 2 100.102.186.61`
+- `ssh pi3 'netbird version; netbird status'`
+
+### Текущий фокус (обновлено 2026-12-18 13:55)
+- CAR 3-750S: прошивка часов `firmware/clock/car_clock.hex` готова. Flash: USB–UART→JP5 + `firmware/scripts/flash-wait.sh` (cycle power). CANUSB ≠ программатор.
+
+### Текущий фокус (обновлено 2026-12-16 10:52)
+- ПК KOMPUTER: SSH OK (LAN+NetBird). Cursor worker «Документы на ПК» восстановлен (API key в start-worker). Проверка: `pc status` → worker: running.
+
+### Текущий фокус (обновлено 2026-12-11 14:03)
+- SILAsolution 2500MH-12: канон RU v5.2; LCD 17/20/21. См. `РУКОВОДСТВО_RU.md`.
+
+### Текущий фокус (обновлено 2026-12-11 13:40)
+- SILAsolution 2500MH-12 + АКБ 4S: `notes/НАСТРОЙКИ_АКБ_4S_230Ah.md`.
+
+### Текущий фокус (обновлено 2026-12-11 13:38)
+- SILAsolution 2500MH-12: папка `Платы и модули/Солнечные_инверторы/SILAsolution_2500MH-12/`.
+
+
+### Текущий фокус (обновлено 2026-12-10 16:23)
+- krimsvet: `regru_aideny=off`, GPTBot/ClaudeBot → 200. См. `Проекты/krimsvet/notes/AI_OPTIMIZATION.md`.
+
+## Текущий фокус
+
+krimsvet: калькулятор UX (назад) залит `?v=20261214e`; Яндекс Бизнес — ждём код подтверждения по звонку.
+
+
+## Текущий фокус
+krimsvet отключения (2026-12-10 15:24): только ГВО-поиск + пояснения; схема 3×3 удалена (нет связи с PDF). `?v=20261210i`.
+
+## Текущий фокус
+krimsvet отключения (2026-12-10 15:23): поиск ГВО + блок пояснений ГВО/ГОЭ/ГОМ на https://krimsvet.ru/karta-otklyucheniy/ (`?v=20261210h`). Ждут данных: адрес/ОГРН, мессенджеры, гарантия, компенсация.
+
+## Текущий фокус
+krimsvet полировка (2026-12-10 13:30): `?v=20261210b` на проде. Ждут данных пользователя: адрес/режим, мессенджеры, гарантия, компенсация, ОГРН/юрадрес дословно.
+
+## Текущий фокус
+krimsvet этап 1 (2026-12-10 13:20): прод обновлён — форма без калькулятора, 140к, privacy/футер-заглушки, Schema/404/fonts. Компенсация отложена. Папка `Проекты/krimsvet/`.
+
+
+## Текущий фокус (2026-12-08)
+JK `C8:47:80:53:14:B1` настроена как 4S 230Ач / имя `AKB-4S-230` (см. `BMS/JK_B2A8S20P/notes/INSTANCE_C847805314B1.md`).
+## Текущий фокус
+Obscura (Pi 5, 2026-12-08 10:44): браузер агента вместо Chromium. `obscura 0.2.8`, MCP `obscura`, правило `obscura-browser-instead-of-chromium.mdc`, `Проекты/obscura/`. После смены MCP — Reload MCP / перезапуск Cursor.
+
+## Текущий фокус
+АКБ Эльтавр 48V 235Ah (2026-12-07 11:14): папка `Солнечные_инверторы/АКБ_ЭЛЬТАВР_48V_235Ah/`, PDF памятка BMS+инверторы. Пересборка: `python3 …/scripts/generate_memo_pdf.py`.
+
+## Текущий фокус
+Pi3/NetBird/HA (2026-12-02 17:22): Pi3 Connected, HA :8123 OK через NetBird с Pi5. Клиенты iPhone/ПК NetBird offline → удалённый HA с них не открывается. URL: `http://100.102.186.61:8123` (не https://…:8123).
+
+
+## Текущий фокус
+CH4200 heat/charge H503 (2026-12-14 14:39): v0.1.0 собран, **не прошит**. `Платы и модули/PB_MCU01_H503A/firmware/ch4200_heat_charge/` — DS18B20 PA0, SSR PA1, CAN 0xC9, пороги 0/5/55 °C, рампа 5→30 А. Bin: `releases/ch4200_heat_charge_h503_v0.1.0.bin`.
+
+## Текущий фокус
+CH4200 BMS emu H503 (2026-11-24 13:58): **OK**. Причина сбоя — не было **120 Ω** CANH↔CANL. Прошивка `ch4200_bms_emu` v1.2.x. Док: `…/ch4200_bms_emu/PINOUT.md`, `notes/DIAG_NO_RX_2026-11-24.md`.
+
 ## Текущий фокус
 ЭЛЬТАВР бот — Ошибки Curtis (2026-11-23 21:36): Сервис → Ошибки Curtis. Файлы `knowledge/service/curtis_fault_codes.*`, `bot.py`. `eltavr-bot` Up.
 ## Текущий фокус
@@ -115,10 +269,10 @@ krimsvet: hero-баннер на главной (2026-11-10 16:17).
 
 ## Текущий фокус (2026-11-09 12:28 MSK)
 
-**Офис XKeen:** mode=**spare** Fornex. Проверка: `sshpass -p keenetic ssh -p 222 root@192.168.1.1 '/opt/bin/vpn-switch-office.sh status'`. Док: `keenetic-routers.md`, скрипт `install-office-xkeen-fornex-spare.sh`.
+**Офис XKeen (2026-12-07):** mode=**space** VLESS SPACE Netherlands `89.105.206.158` (SNI `192.0.2.1`). Проверка: `sshpass -p keenetic ssh -p 222 root@192.168.1.1 '/opt/bin/vpn-switch-office.sh status'`. Док: `keenetic-routers.md`, канон `Проекты/vless-space-vpn/`.
 
 ### Быстрые проверки
-- status → mode=spare, socks=145.223.33.133
+- status → mode=space, xray=up, country Netherlands
 - откат: `... vpn-switch-office.sh primary`
 
 ## Текущий фокус (2026-11-09 12:22 MSK)
@@ -395,6 +549,8 @@ MCP прошит; LED=ON в Serial; пульс mostly-ON.
 - Проверка: UART 115200 PA9 → `TX ok=~115 fail=0 | RX=…`; LED 1 Гц.
 
 ## Текущий фокус
+
+- **QR LiFePO4 (2026-12-08):** основные декодеры — Hakadi RU + Xiho RU; скрипт `Платы и модули/LiFePO4_Cell_QR_Decoder/scripts/decode_cell_qr.py`.
 
 - **Deye 6.6K OG03 + АКБ ЭЛЬТАВР 230 Ач / JK-B2A20S20P (2026-10-01):** SOC JK 98→93 % — уход кулонометра (ячейки 3,44 В < `SOC-100% Volt` 3,50 В), АКБ полная; связи BMS↔Deye нет. Разбор: `Платы и модули/Солнечные_инверторы/Deye_SUN-6.6K-OG03LP1-EU-AM2/notes/diag_2026-10-01_АКБ_SOC/README.md`. Декодер: `python3 "Платы и модули/BMS/JK_B2A20S20P/scripts/decode_jkcfg.py" <file.jkcfg>`. Файлы с ПК: `scp -O 'pc:C:/Users/Михаил/Downloads/<имя>' .` Шаблон настроек: `…/Deye_SUN-6.6K-OG03LP1-EU-AM2/generated/ШАБЛОН_НАСТРОЕК_Deye6.6K_АКБ_ЭЛЬТАВР_48V230Ah.pdf` (пересборка `python3 scripts/generate_battery_template_pdf.py`). Готовый .jkcfg: `Платы и модули/BMS/JK_B2A20S20P/notes/configs/ELTAVR_48V230Ah_16S_template/` (`scripts/make_jkcfg.py`). PDF BMS: `Платы и модули/BMS/JK_B2A20S20P/generated/` (`scripts/generate_jk_template_pdf.py`). QR→Drive: `scripts/upload_jkcfg_drive.py` (ID в `notes/configs/ELTAVR_48V230Ah_16S_template/drive.json`).
 

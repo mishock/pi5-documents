@@ -1,5 +1,7 @@
 # Keenetic — два роутера (управление с Pi 5)
 
+Обновлено: 2026-12-24
+
 Доступ с Pi 5 проверен **2026-06-05**. Управление: **RCI** (JSON), **SSH** (CLI), telnet (`:23`).
 
 ## Электроцех (домашняя сеть / ELEKTRO_)
@@ -144,12 +146,12 @@ Telnet (`:23`) — запасной вариант. SSH включён `service 
 | Маршрут политики | `permit global ISP` (не WireGuard) |
 | Entware SSH | `root@192.168.1.1:222`, пароль по умолчанию `keenetic` |
 | Xray | v26.3.27, конфиги `/opt/etc/xray/configs/` |
-| VPS / клиент | `keenetic` на `89.127.199.6:443` (VLESS Reality, 3x-ui) |
+| VPS / клиент | `keenetic` на **`130.17.8.47:443`** (VLESS Reality, 3x-ui на Cursor_Cloud; с 2026-11-10) |
 | Автозапуск | `S99xkeen`, задержка `xkeen -d 30` |
 
 Админка роутера перенесена с `:443` на **`:8443`** (HTTP — **`:8080`**), иначе XKeen не стартует.
 
-Проверка с телефона/ПК на **ELTAVR_** (VPN): внешний IP **`89.127.199.6`**. На **ELTAVR** (Home) — IP провайдера.
+Проверка с телефона/ПК на **ELTAVR_VPN**: при `mode=space` — выход VLESS SPACE, локация меняется в 03:05 (на 2026-12-24 вечер Netherlands `89.105.206.157`); при `primary` — **`130.17.8.47`** (Cursor_Cloud). На **ELTAVR** (Home) — IP провайдера. Статус: `vpn-switch-office.sh status`. Обновлено: **2026-12-24**.
 
 **Важно (фикс 2026-06-05):** без исключения локальных подсетей DNS на `10.1.30.1` уходил в туннель — интернет не работал. Файлы: `/opt/etc/xkeen/ip_exclude.lst` (`10.1.30.0/24`, `192.168.0.0/16`, …), `/opt/etc/xray/configs/05_routing.json` (private → `direct`).
 
@@ -165,6 +167,43 @@ sshpass -p 'keenetic' ssh -p 222 root@192.168.1.1 'xkeen -restart'
 
 ```bash
 printf '1\n1\n1\n0\n0\n0\n1\n' | xkeen -i
+```
+
+### OOM / «VPN не работает» на ELTAVR_VPN (фикс 2026-10-23)
+
+На Giga ~512 МБ xray раздувался до **~245 МБ RSS** и ядро его убивало (`Out of memory: Kill process … xray`). Симптом: `xkeen -status` → «не запущен», на **ELTAVR_VPN** нет интернета.
+
+Сделано на Entware:
+
+| Что | Где |
+|-----|-----|
+| Лимит heap | `/opt/sbin/xray` — обёртка → `/opt/sbin/xray.real` (`GOMEMLIMIT=100MiB`, `GOGC=40`, `GOMAXPROCS=1`, `exec -a xray`) |
+| Меньше буферов | `/opt/etc/xray/configs/06_policy.json` (`bufferSize: 4`) |
+| Без access-лога | `/opt/etc/xray/configs/01_log.json` (`access: none`, `loglevel: error`) |
+| Watchdog | cron `*/2 * * * *` → `/opt/bin/xkeen-watchdog.sh` |
+| Восстановить с Pi 5 | `bash Документы/.cursor/scripts/install-office-xkeen-oom-guard.sh` |
+
+**После `xkeen -ux`:** бинарник перезапишет обёртку — снова запустить `install-office-xkeen-oom-guard.sh`.
+
+### Запасной VPN VLESS SPACE на ELTAVR_VPN (актуально 2026-12-07)
+
+На офисном XKeen активен **space** = VLESS SPACE. Узел берётся из подписки и меняется в 03:05; если SOCKS падает, Pi 5 переключает офис на другую живую локацию. На 2026-12-24 вечер: Netherlands `89.105.206.157:443`. Старый `89.105.206.158` из подписки ушёл. Primary (свой VPS через SSH-туннель `:1443`) сохранён для отката. Обновлено: **2026-12-24**.
+
+| Что | Где |
+|-----|-----|
+| Активный outbound | `/opt/etc/xray/configs/04_outbounds.json` |
+| Профили | `/opt/etc/xray/profiles/04_outbounds.{space,primary}.json` (**не** в confdir) |
+| Режим | `/opt/etc/xray/vpn-active` → `space` / `primary` |
+| Переключатель | `/opt/bin/vpn-switch-office.sh primary\|space\|status` |
+| Установка с Pi 5 | `bash Документы/.cursor/scripts/install-office-xkeen-space.sh --status` |
+| Канон | `Проекты/vless-space-vpn/` |
+
+Проверено 2026-12-07 15:08: SOCKS `10808` → **Netherlands / Enschede**. На Wi‑Fi **ELTAVR_VPN** трафик идёт через SPACE NL.
+
+```bash
+sshpass -p keenetic ssh -p 222 root@192.168.1.1 '/opt/bin/vpn-switch-office.sh status'
+# откат на свой VPS:
+sshpass -p keenetic ssh -p 222 root@192.168.1.1 '/opt/bin/vpn-switch-office.sh primary'
 ```
 
 ## Джарвис (Pi 5) — доступ без блокировок
